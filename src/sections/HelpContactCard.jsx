@@ -1,0 +1,25 @@
+export default function HelpContactCard() {
+  return (
+    <section>
+      <h2 className="help-heading">The contact card</h2>
+      <p>The home page is a contact card. From it you can:</p>
+      <ul className="help-list">
+        <li>select a phone number to call, or the email address to write</li>
+        <li>select the web address to read the person’s professional profile</li>
+        <li>
+          select Save to contacts, then open the downloaded file, to keep their photo, numbers,
+          email and links
+        </li>
+        <li>select Join call / Log in to log in</li>
+        <li>
+          select Share card to send the card to someone. If your device cannot share, the link is
+          copied for you.
+        </li>
+      </ul>
+      <p>
+        Schedule a visit does not book anything yet. A saved contact does not change when the card
+        is updated.
+      </p>
+    </section>
+  )
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { expect, test, vi } from 'vitest'
 import App from './App.jsx'
@@ -45,6 +45,25 @@ test('card actions save the contact and open the login page', () => {
 
   fireEvent.click(screen.getByRole('link', { name: 'Join call / Log in' }))
   expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+})
+
+test('the saved contact includes the photo, card link and profile link', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(['photo'], { type: 'image/jpeg' }),
+    }),
+  )
+  renderAt('/')
+  const save = screen.getByRole('link', { name: 'Save to contacts' })
+
+  await waitFor(() =>
+    expect(decodeURIComponent(save.getAttribute('href'))).toContain('PHOTO;ENCODING=b;TYPE=JPEG:'),
+  )
+  const file = decodeURIComponent(save.getAttribute('href'))
+  expect(file).toContain(`item1.URL:${window.location.href}`)
+  expect(file).toContain('item2.URL:https://focusedpathways.com/network/ryan-mccollum')
 })
 
 test('share card copies the link when there is no share sheet', async () => {

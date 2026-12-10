@@ -1,4 +1,5 @@
 import './Help.css'
+import HelpContactCard from '../../sections/HelpContactCard.jsx'
 import HelpCreateAccount from '../../sections/HelpCreateAccount.jsx'
 import HelpLogIn from '../../sections/HelpLogIn.jsx'
 import HelpCommonQuestions from '../../sections/HelpCommonQuestions.jsx'
@@ -9,6 +10,7 @@ export default function Help() {
   return (
     <article className="help">
       <h1 className="help-title">Help</h1>
+      <HelpContactCard />
       <HelpCreateAccount />
       <HelpLogIn />
       <HelpCommonQuestions />

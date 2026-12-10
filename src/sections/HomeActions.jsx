@@ -1,11 +1,34 @@
+import { useEffect, useState } from 'react'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import { profile } from '../data/profile.js'
 import { contactFile } from '../utils/contactFile.js'
+import { imageDataUrl } from '../utils/imageDataUrl.js'
 import './HomeActions.css'
 
 // TODO: replace '#' once booking is built.
 export default function HomeActions({ person = profile, scheduleUrl = '#' }) {
-  const contactUrl = `data:text/vcard;charset=utf-8,${encodeURIComponent(contactFile(person))}`
+  const [photo, setPhoto] = useState()
+
+  // Load the photo ahead of time so it is ready when Save to contacts is selected.
+  useEffect(() => {
+    let current = true
+    imageDataUrl(person.photo)
+      .then((data) => current && setPhoto(data))
+      .catch(() => {}) // The contact still saves, just without a photo.
+    return () => {
+      current = false
+    }
+  }, [person.photo])
+
+  const file = contactFile(person, {
+    photo,
+    links: [
+      // The address this card is being viewed at.
+      { label: 'Business card', url: window.location.href },
+      { label: 'Professional Profile', url: person.profileUrl },
+    ],
+  })
+  const contactUrl = `data:text/vcard;charset=utf-8,${encodeURIComponent(file)}`
 
   return (
     <nav className="actions" aria-label="Actions">

@@ -2,6 +2,7 @@ import './HelpComingSoon.css'
 
 const comingSoon = [
   ['Sign out', 'End your session with a button.'],
+  ['Booking a visit', 'Choose a time from the contact card with Schedule a visit.'],
   ['Services', 'Set up the appointment types you offer and how long each one lasts.'],
   ['Availability', 'Choose the hours when you can be booked.'],
   ['Appointments', 'Let clients book a time, and view, reschedule or cancel bookings.'],

@@ -1,6 +1,9 @@
+import photo from '../assets/images/PLACEHOLDER-profile-photo.jpg'
+
 // The person shown on the card, used by both the page and the saved contact file.
 // This will come from the backend once users can edit their profile.
 export const profile = {
+  photo,
   firstName: 'Ryan',
   lastName: 'McCollum',
   suffix: 'MDiv',
