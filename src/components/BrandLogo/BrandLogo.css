@@ -1,0 +1,43 @@
+@reference "../../index.css";
+
+/* cqw = 1% of the card's width, so the logo keeps the mockup's proportions. */
+.brand-logo {
+  @apply flex items-start text-ivory uppercase;
+  gap: 4cqw;
+}
+
+.brand-logo-mark {
+  height: 18.6cqw;
+  width: auto;
+}
+
+.brand-logo-words {
+  @apply flex flex-col whitespace-nowrap;
+  padding-top: 2cqw;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.brand-logo-eyebrow,
+.brand-logo-parent {
+  font-size: 3.4cqw;
+}
+
+.brand-logo-name {
+  font-size: 4.5cqw;
+  letter-spacing: 0.04em;
+}
+
+.brand-logo-words::after {
+  @apply bg-orange rounded-full;
+  content: '';
+  width: 23.6cqw;
+  height: 1.1cqw;
+  margin-top: 1.2cqw;
+}
+
+.brand-logo-symbol {
+  font-size: 0.45em;
+  letter-spacing: 0;
+  line-height: 0;
+}

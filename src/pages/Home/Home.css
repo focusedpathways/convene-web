@@ -1,5 +1,27 @@
 @reference "../../index.css";
 
-.home-title {
-  @apply mb-2 text-3xl font-bold;
+.home {
+  @apply bg-slate-brand font-brand grid place-items-center overflow-hidden;
+  height: 100dvh;
+}
+
+/* The card keeps the mockup's shape and shrinks to fit the window in both directions. */
+.home-card {
+  --card-ratio: 0.775;
+  @apply bg-ivory overflow-hidden;
+  container-type: inline-size;
+  width: min(100vw - 1.5rem, (100dvh - 4rem) * var(--card-ratio), 34rem);
+  aspect-ratio: var(--card-ratio);
+  border-radius: 1.25rem;
+  /* Faint light edge (Mist) and soft shadow, so the dark top stands out from the page. */
+  box-shadow:
+    0 0 0 1px rgb(199 209 219 / 0.3),
+    0 1.25rem 3rem rgb(0 0 0 / 0.45);
+}
+
+/* Phones held upright: the taller card from the mobile mockup. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .home-card {
+    --card-ratio: 0.58;
+  }
 }

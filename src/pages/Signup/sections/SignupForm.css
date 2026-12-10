@@ -1,0 +1,25 @@
+@reference "../../../index.css";
+
+.signup {
+  @apply mx-auto max-w-sm;
+}
+
+.signup-title {
+  @apply mb-6 text-3xl font-bold;
+}
+
+.signup-form {
+  @apply flex flex-col gap-4;
+}
+
+.signup-error {
+  @apply text-sm text-red-700;
+}
+
+.signup-switch {
+  @apply mt-4 text-sm;
+}
+
+.signup-link {
+  @apply underline;
+}

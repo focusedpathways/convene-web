@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.form-field {
+  @apply flex flex-col gap-1 text-sm font-medium;
+}
+
+.form-input {
+  @apply rounded border border-gray-300 px-3 py-2 text-base font-normal;
+}

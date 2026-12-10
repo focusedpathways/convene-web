@@ -9,8 +9,8 @@ import Signup from './pages/Signup/Signup.jsx'
 export default function App() {
   return (
     <Routes>
+      <Route index element={<Home />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<Signup />} />
         <Route path="help" element={<Help />} />

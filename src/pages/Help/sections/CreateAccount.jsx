@@ -1,0 +1,28 @@
+import { Link } from 'react-router'
+import './CreateAccount.css'
+
+export default function CreateAccount() {
+  return (
+    <section>
+      <h2 className="help-heading">Create an account</h2>
+      <ol className="help-steps">
+        <li>
+          Open the{' '}
+          <Link className="help-link" to="/signup">
+            sign up page
+          </Link>
+          .
+        </li>
+        <li>Enter a username, your email address and a password, then confirm the password.</li>
+        <li>Select Sign up. You are taken to the home page.</li>
+      </ol>
+      <p>Your password must:</p>
+      <ul className="help-list">
+        <li>be at least 8 characters long</li>
+        <li>not be a common password</li>
+        <li>not be only numbers</li>
+        <li>not be too similar to your username or email</li>
+      </ul>
+    </section>
+  )
+}

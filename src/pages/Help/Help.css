@@ -14,26 +14,6 @@
   @apply mb-2 text-xl font-semibold;
 }
 
-.help-question {
-  @apply mt-3 font-semibold;
-}
-
-.help-steps {
-  @apply mb-2 list-decimal pl-5;
-}
-
-.help-list {
-  @apply list-disc pl-5;
-}
-
-.help-features {
-  @apply mt-3 flex flex-col gap-2;
-}
-
-.help-feature {
-  @apply font-semibold;
-}
-
 .help-link {
   @apply underline;
 }

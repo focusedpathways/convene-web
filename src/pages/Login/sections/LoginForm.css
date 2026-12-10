@@ -1,0 +1,25 @@
+@reference "../../../index.css";
+
+.login {
+  @apply mx-auto max-w-sm;
+}
+
+.login-title {
+  @apply mb-6 text-3xl font-bold;
+}
+
+.login-form {
+  @apply flex flex-col gap-4;
+}
+
+.login-error {
+  @apply text-sm text-red-700;
+}
+
+.login-switch {
+  @apply mt-4 text-sm;
+}
+
+.login-link {
+  @apply underline;
+}

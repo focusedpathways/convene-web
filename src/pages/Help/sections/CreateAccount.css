@@ -1,0 +1,9 @@
+@reference "../../../index.css";
+
+.help-steps {
+  @apply mb-2 list-decimal pl-5;
+}
+
+.help-list {
+  @apply list-disc pl-5;
+}

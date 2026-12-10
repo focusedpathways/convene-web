@@ -1,0 +1,8 @@
+@reference "../../index.css";
+
+.profile-photo {
+  @apply border-ivory rounded-full object-cover;
+  width: 27cqw;
+  height: 27cqw;
+  border-width: 0.7cqw;
+}

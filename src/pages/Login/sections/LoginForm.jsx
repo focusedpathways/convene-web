@@ -1,0 +1,55 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { login } from '../../../api/auth.js'
+import { useAuth } from '../../../auth/AuthContext.js'
+import Button from '../../../components/Button/Button.jsx'
+import FormField from '../../../components/FormField/FormField.jsx'
+import './LoginForm.css'
+
+export default function LoginForm() {
+  const { setToken } = useAuth()
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    const form = Object.fromEntries(new FormData(event.currentTarget))
+    setError('')
+    setSubmitting(true)
+    try {
+      setToken(await login(form))
+      navigate('/')
+    } catch (failure) {
+      setError(failure.message)
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="login">
+      <h1 className="login-title">Log in</h1>
+      <form className="login-form" onSubmit={handleSubmit}>
+        <FormField label="Username" name="username" autoComplete="username" />
+        <FormField
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+        />
+        {error && (
+          <p className="login-error" role="alert">
+            {error}
+          </p>
+        )}
+        <Button disabled={submitting}>Log in</Button>
+      </form>
+      <p className="login-switch">
+        No account?{' '}
+        <Link className="login-link" to="/signup">
+          Sign up
+        </Link>
+      </p>
+    </div>
+  )
+}

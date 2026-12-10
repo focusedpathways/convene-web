@@ -1,1 +1,25 @@
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/source-sans-3-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/source-sans-3-600.ttf') format('truetype');
+}
+
+/* Brand tokens. A white-label business would change these. */
+@theme {
+  --color-navy: #002554;
+  --color-orange: #db8a14;
+  --color-ivory: #f8f7f4;
+  --color-slate-brand: #2e3a4a;
+  --color-mist: #c7d1db;
+  --font-brand: 'Source Sans 3', Arial, sans-serif;
+}

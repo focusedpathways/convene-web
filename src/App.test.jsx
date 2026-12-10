@@ -13,13 +13,10 @@ const renderAt = (path) =>
     </MemoryRouter>,
   )
 
-test('home page shows the backend status', async () => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'ok', database: 'ok' }) }),
-  )
+test('home page shows the brand and profile photo', () => {
   renderAt('/')
-  expect(await screen.findByText('API: ok, database: ok')).toBeInTheDocument()
+  expect(screen.getByText('Resilient Leaders')).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'Ryan McCollum' })).toBeInTheDocument()
 })
 
 test('unknown paths show the 404 page', () => {
@@ -36,13 +33,13 @@ const mockApi = (body, ok = true, status = 200) => {
 }
 
 test('login sends the credentials and redirects home', async () => {
-  const fetch = mockApi({ token: 'abc', status: 'ok', database: 'ok' })
+  const fetch = mockApi({ token: 'abc' })
   renderAt('/login')
   fill('Username', 'sam')
   fill('Password', 'a-long-test-passphrase')
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-  expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument()
+  expect(await screen.findByText('Resilient Leaders')).toBeInTheDocument()
   expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
     username: 'sam',
     password: 'a-long-test-passphrase',

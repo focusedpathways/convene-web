@@ -1,0 +1,34 @@
+@reference "../../index.css";
+
+.hero-background {
+  @apply bg-ivory relative overflow-hidden;
+  height: 42.4cqw;
+}
+
+.hero-background-image {
+  @apply w-full object-cover;
+  /* Stop short of the bottom so no sliver shows under the curve. */
+  height: calc(100% - 2px);
+  object-position: center 45%;
+}
+
+.hero-background-shade {
+  @apply absolute inset-x-0 top-0;
+  bottom: 2px;
+  background: linear-gradient(rgb(31 45 64 / 0.92), rgb(31 45 64 / 0.68) 55%, rgb(31 45 64 / 0.45));
+}
+
+.hero-background-curve {
+  @apply absolute inset-x-0 bottom-0 block w-full;
+  height: 7cqw;
+}
+
+.hero-background-fill {
+  @apply fill-ivory;
+}
+
+.hero-background-line {
+  @apply stroke-orange fill-none;
+  stroke-width: 0.9cqw;
+  vector-effect: non-scaling-stroke;
+}
