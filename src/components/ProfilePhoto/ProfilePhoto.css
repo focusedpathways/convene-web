@@ -2,7 +2,7 @@
 
 .profile-photo {
   @apply border-ivory rounded-full object-cover;
-  width: 27cqw;
-  height: 27cqw;
+  width: 25.5cqw;
+  height: 25.5cqw;
   border-width: 0.7cqw;
 }

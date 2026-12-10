@@ -1,0 +1,11 @@
+@reference "../../index.css";
+
+.share-button {
+  @apply text-ivory flex cursor-pointer items-center font-semibold whitespace-nowrap;
+  gap: 0.4rem;
+  min-height: 2rem;
+}
+
+.share-button:hover {
+  @apply underline;
+}

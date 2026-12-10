@@ -17,6 +17,45 @@ test('home page shows the brand and profile photo', () => {
   renderAt('/')
   expect(screen.getByText('Resilient Leaders')).toBeInTheDocument()
   expect(screen.getByRole('img', { name: 'Ryan McCollum' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Ryan McCollum, MDiv' })).toBeInTheDocument()
+})
+
+test('contact details can be tapped to call or email', () => {
+  renderAt('/')
+  expect(screen.getByRole('link', { name: '407 457 2509' })).toHaveAttribute(
+    'href',
+    'tel:+14074572509',
+  )
+  expect(screen.getByRole('link', { name: 'ryan@focusedpathways.com' })).toHaveAttribute(
+    'href',
+    'mailto:ryan@focusedpathways.com',
+  )
+  expect(
+    screen.getByRole('link', { name: 'focusedpathways.com/network/ryan-mccollum' }),
+  ).toHaveAttribute('href', 'https://focusedpathways.com/network/ryan-mccollum')
+})
+
+test('card actions save the contact and open the login page', () => {
+  renderAt('/')
+  const save = screen.getByRole('link', { name: 'Save to contacts' })
+  expect(save).toHaveAttribute('download', 'Ryan-McCollum.vcf')
+  const file = decodeURIComponent(save.getAttribute('href'))
+  expect(file).toContain('FN:Ryan McCollum\\, MDiv')
+  expect(file).toContain('TEL;TYPE=WORK,VOICE:+14074572509')
+
+  fireEvent.click(screen.getByRole('link', { name: 'Join call / Log in' }))
+  expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+})
+
+test('share card copies the link when there is no share sheet', async () => {
+  const writeText = vi.fn().mockResolvedValue()
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  renderAt('/')
+  expect(screen.getByText('© 2027 by Focused Pathways®')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Share card' }))
+
+  expect(await screen.findByText('Link copied')).toBeInTheDocument()
+  expect(writeText).toHaveBeenCalledWith(window.location.href)
 })
 
 test('unknown paths show the 404 page', () => {

@@ -1,0 +1,35 @@
+@reference "../../index.css";
+
+.action-link {
+  @apply text-navy flex items-center justify-center rounded-xl text-center font-semibold whitespace-nowrap;
+  min-height: clamp(2.25rem, 9cqw, 3.25rem);
+  padding: 0 3cqw;
+  font-size: clamp(0.8125rem, 4cqw, 1.3rem);
+}
+
+.action-link.primary {
+  @apply bg-navy text-ivory;
+}
+
+.action-link.primary:hover {
+  @apply bg-slate-brand;
+}
+
+.action-link.outline {
+  @apply border-navy border-2;
+}
+
+.action-link.outline:hover {
+  @apply bg-mist/40;
+}
+
+.action-link.text:hover {
+  @apply underline;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .action-link {
+    min-height: clamp(2.75rem, 11cqw, 3.25rem);
+    font-size: clamp(0.875rem, 4.4cqw, 1.3rem);
+  }
+}

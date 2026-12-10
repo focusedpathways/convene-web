@@ -1,0 +1,12 @@
+@reference "../index.css";
+
+.contact-details {
+  padding: 0 4.7cqw;
+  /* Spare height is split evenly above and below, which keeps the contacts centred. */
+  margin-block: auto;
+}
+
+.contact-details-panel {
+  @apply bg-mist/30 rounded-2xl;
+  padding: 2.8cqw 4.8cqw;
+}

@@ -1,0 +1,9 @@
+@reference "../index.css";
+
+/* Sits on the dark page, lined up with the card above. */
+.footer {
+  @apply text-mist flex items-center justify-between;
+  width: var(--card-width);
+  padding: 0.25rem 0.25rem 0;
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,12 @@
+@reference "../../index.css";
+
+.profile-title {
+  @apply text-navy;
+  font-size: clamp(0.8125rem, 4.5cqw, 1.5rem);
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .profile-title {
+    font-size: clamp(0.8125rem, 4.4cqw, 1.5rem);
+  }
+}

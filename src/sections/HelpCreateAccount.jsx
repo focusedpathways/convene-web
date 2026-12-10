@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import './CreateAccount.css'
+import './HelpCreateAccount.css'
 
-export default function CreateAccount() {
+export default function HelpCreateAccount() {
   return (
     <section>
       <h2 className="help-heading">Create an account</h2>

@@ -1,0 +1,29 @@
+@reference "../index.css";
+
+.hero {
+  @apply relative;
+  /* Room for the part of the photo that hangs below the background. */
+  padding-bottom: 8cqw;
+}
+
+.hero-logo {
+  @apply absolute;
+  top: 1.9cqw;
+  left: 10.4cqw;
+}
+
+.hero-photo {
+  @apply absolute left-1/2 -translate-x-1/2;
+  top: 22cqw;
+}
+
+/* Phones held upright: the hero is a third of the card, with more room around the logo. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .hero-logo {
+    top: 6cqw;
+  }
+
+  .hero-photo {
+    top: 35.5cqw;
+  }
+}

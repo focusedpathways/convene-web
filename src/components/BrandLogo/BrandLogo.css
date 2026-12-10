@@ -28,14 +28,6 @@
   letter-spacing: 0.04em;
 }
 
-.brand-logo-words::after {
-  @apply bg-orange rounded-full;
-  content: '';
-  width: 23.6cqw;
-  height: 1.1cqw;
-  margin-top: 1.2cqw;
-}
-
 .brand-logo-symbol {
   font-size: 0.45em;
   letter-spacing: 0;

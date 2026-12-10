@@ -1,0 +1,50 @@
+@reference "../../index.css";
+
+.contact-link {
+  @apply text-navy grid items-center;
+  grid-template-columns: 1.1em 15cqw minmax(0, 1fr);
+  column-gap: 2.5cqw;
+  font-size: clamp(0.75rem, 3.9cqw, 1.3rem);
+  line-height: 1.9;
+}
+
+/* Subdued with a lighter tint of Slate, so the tappable values stand out. */
+.contact-link .icon,
+.contact-link-label {
+  @apply text-slate-brand/75;
+}
+
+.contact-link-value {
+  /* Anyone's email or address may be long, so it can break rather than overflow. */
+  @apply justify-self-start font-semibold wrap-anywhere;
+}
+
+.contact-link-value.wide {
+  grid-column: 2 / -1;
+}
+
+.contact-link-value:hover {
+  @apply underline;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .contact-link {
+    grid-template-columns: 1.1em 17cqw minmax(0, 1fr);
+    font-size: clamp(0.875rem, 4.6cqw, 1.3rem);
+    line-height: 2.25;
+  }
+}
+
+/* Long values, such as a web address, are slightly smaller so they stay on one line. */
+.contact-link.compact .contact-link-value {
+  @apply font-normal;
+  font-size: 0.9em;
+  line-height: 1.35;
+  padding-block: 0.25em;
+}
+
+/* Keep the icon level with the first line when the address wraps. */
+.contact-link.compact .icon {
+  align-self: start;
+  margin-top: 0.28em;
+}

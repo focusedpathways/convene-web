@@ -2,7 +2,7 @@
 
 .hero-background {
   @apply bg-ivory relative overflow-hidden;
-  height: 42.4cqw;
+  height: 39.5cqw;
 }
 
 .hero-background-image {
@@ -31,4 +31,10 @@
   @apply stroke-orange fill-none;
   stroke-width: 0.9cqw;
   vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .hero-background {
+    height: 53cqw;
+  }
 }

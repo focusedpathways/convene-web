@@ -1,25 +1,25 @@
-@reference "../../../index.css";
+@reference "../index.css";
 
-.login {
+.signup {
   @apply mx-auto max-w-sm;
 }
 
-.login-title {
+.signup-title {
   @apply mb-6 text-3xl font-bold;
 }
 
-.login-form {
+.signup-form {
   @apply flex flex-col gap-4;
 }
 
-.login-error {
+.signup-error {
   @apply text-sm text-red-700;
 }
 
-.login-switch {
+.signup-switch {
   @apply mt-4 text-sm;
 }
 
-.login-link {
+.signup-link {
   @apply underline;
 }

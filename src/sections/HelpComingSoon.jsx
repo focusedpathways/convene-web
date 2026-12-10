@@ -1,4 +1,4 @@
-import './ComingSoon.css'
+import './HelpComingSoon.css'
 
 const comingSoon = [
   ['Sign out', 'End your session with a button.'],
@@ -10,7 +10,7 @@ const comingSoon = [
   ['Your branding', 'Show your business name, logo and color to your clients.'],
 ]
 
-export default function ComingSoon() {
+export default function HelpComingSoon() {
   return (
     <section>
       <h2 className="help-heading">Coming soon</h2>

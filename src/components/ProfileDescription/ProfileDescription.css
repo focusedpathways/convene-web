@@ -1,0 +1,14 @@
+@reference "../../index.css";
+
+.profile-description {
+  @apply text-slate-brand text-balance;
+  font-size: clamp(0.75rem, 3.5cqw, 1.15rem);
+}
+
+/* Phones held upright: relatively larger text, as in the mobile mockup. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .profile-description {
+    font-size: clamp(0.8125rem, 4.3cqw, 1.25rem);
+    padding: 0 8cqw;
+  }
+}

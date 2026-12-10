@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-export default function LogIn() {
+export default function HelpLogIn() {
   return (
     <section>
       <h2 className="help-heading">Log in</h2>

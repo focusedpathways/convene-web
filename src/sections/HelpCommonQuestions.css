@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "../index.css";
 
 .help-question {
   @apply mt-3 font-semibold;

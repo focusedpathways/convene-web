@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { signup } from '../../../api/auth.js'
-import { useAuth } from '../../../auth/AuthContext.js'
-import Button from '../../../components/Button/Button.jsx'
-import FormField from '../../../components/FormField/FormField.jsx'
+import { signup } from '../api/auth.js'
+import { useAuth } from '../auth/AuthContext.js'
+import Button from '../components/Button/Button.jsx'
+import FormField from '../components/FormField/FormField.jsx'
 import './SignupForm.css'
 
 export default function SignupForm() {
