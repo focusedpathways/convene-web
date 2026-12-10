@@ -71,3 +71,8 @@ test('signup blocks mismatched passwords without calling the API', () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Passwords do not match.')
   expect(fetch).not.toHaveBeenCalled()
 })
+
+test('help page is reachable at /help', () => {
+  renderAt('/help')
+  expect(screen.getByRole('heading', { level: 1, name: 'Help' })).toBeInTheDocument()
+})

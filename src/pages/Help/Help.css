@@ -1,0 +1,39 @@
+@reference "../../index.css";
+
+/* The article scrolls inside the window so the header stays in place. */
+.help {
+  @apply flex flex-col gap-6 overflow-y-auto leading-relaxed;
+  max-height: calc(100dvh - 8rem);
+}
+
+.help-title {
+  @apply text-3xl font-bold;
+}
+
+.help-heading {
+  @apply mb-2 text-xl font-semibold;
+}
+
+.help-question {
+  @apply mt-3 font-semibold;
+}
+
+.help-steps {
+  @apply mb-2 list-decimal pl-5;
+}
+
+.help-list {
+  @apply list-disc pl-5;
+}
+
+.help-features {
+  @apply mt-3 flex flex-col gap-2;
+}
+
+.help-feature {
+  @apply font-semibold;
+}
+
+.help-link {
+  @apply underline;
+}
