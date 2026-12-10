@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.not-found-title {
+  @apply mb-2 text-3xl font-bold;
+}
+
+.not-found-link {
+  @apply underline;
+}

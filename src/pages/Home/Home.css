@@ -1,0 +1,5 @@
+@reference "../../index.css";
+
+.home-title {
+  @apply mb-2 text-3xl font-bold;
+}
