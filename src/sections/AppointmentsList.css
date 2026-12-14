@@ -39,3 +39,11 @@
 .appointment-video {
   @apply mt-1 w-fit font-semibold underline;
 }
+
+.appointment-client {
+  @apply mt-1 text-sm text-gray-700;
+}
+
+.appointment-note {
+  @apply mt-1 text-sm text-gray-600 italic;
+}

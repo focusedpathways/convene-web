@@ -132,6 +132,14 @@ test('signup blocks mismatched passwords without calling the API', () => {
   expect(fetch).not.toHaveBeenCalled()
 })
 
+test('help explains booking, payment and video meetings', () => {
+  renderAt('/help')
+  expect(screen.getByRole('heading', { name: 'Book a visit' })).toBeInTheDocument()
+  expect(screen.getAllByText(/non-refundable/).length).toBeGreaterThan(0)
+  expect(screen.getAllByText(/video meeting/i).length).toBeGreaterThan(0)
+  expect(screen.getByText('More than one owner')).toBeInTheDocument()
+})
+
 test('help page is reachable at /help', () => {
   renderAt('/help')
   expect(screen.getByRole('heading', { level: 1, name: 'Help' })).toBeInTheDocument()

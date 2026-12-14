@@ -1,22 +1,21 @@
 import './HelpComingSoon.css'
 
 const comingSoon = [
-  ['Sign out', 'End your session with a button.'],
-  [
-    'Booking a visit',
-    'Free sessions can be booked with Schedule a visit on the contact card. Paid sessions are paid for by card in the same card, after the review step: your time is held for 15 minutes while you pay.',
-  ],
   [
     'Services and hours',
     'Set up the sessions you offer and the hours you can be booked, on a screen of their own.',
   ],
   [
     'Cancel or reschedule',
-    'Change or cancel a booking yourself, and see all bookings if you run the business.',
+    'Change or cancel a booking yourself, and let the owner change any booking. Payments stay non-refundable.',
   ],
   [
     'Email notifications',
-    'Send changes, cancellations and reminders automatically. Booking emails already go out.',
+    'Send changes, cancellations and reminders automatically. Booking, password and payment emails already go out.',
+  ],
+  [
+    'More than one owner',
+    'Today each installation of the app is run by one owner. Support for several owners, and for several businesses, is planned.',
   ],
   ['Your branding', 'Show your business name, logo and color to your clients.'],
 ]

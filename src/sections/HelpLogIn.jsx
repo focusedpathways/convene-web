@@ -17,6 +17,11 @@ export default function HelpLogIn() {
         your own straight away. After you log in, your appointments are listed.
       </p>
       <p>
+        When you are logged in, <em>Appointments</em> and <em>Sign out</em> are at the top of the
+        page. If you run the business, your appointments page lists every client&rsquo;s booking
+        with their details.
+      </p>
+      <p>
         Forgotten your password? Choose <em>Forgot your password?</em> on the log in page. Enter
         your email address and we will send a link that lets you choose a new one. The link works
         once.

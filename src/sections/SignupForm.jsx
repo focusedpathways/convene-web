@@ -7,7 +7,7 @@ import FormField from '../components/FormField/FormField.jsx'
 import './SignupForm.css'
 
 export default function SignupForm() {
-  const { setToken } = useAuth()
+  const { signIn } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -22,7 +22,7 @@ export default function SignupForm() {
     setError('')
     setSubmitting(true)
     try {
-      setToken(await signup(details))
+      signIn(await signup(details))
       navigate('/')
     } catch (failure) {
       setError(failure.message)

@@ -7,7 +7,7 @@ import FormField from '../components/FormField/FormField.jsx'
 import './LoginForm.css'
 
 export default function LoginForm() {
-  const { setToken } = useAuth()
+  const { signIn } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -18,8 +18,8 @@ export default function LoginForm() {
     setError('')
     setSubmitting(true)
     try {
-      const { token, mustChangePassword } = await login(form)
-      setToken(token)
+      const { token, mustChangePassword, isOwner } = await login(form)
+      signIn(token, isOwner)
       // After a booking, the first login is with the emailed one-time password.
       navigate(mustChangePassword ? '/password' : '/appointments')
     } catch (failure) {

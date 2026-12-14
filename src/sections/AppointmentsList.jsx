@@ -16,7 +16,7 @@ const when = (iso, timeZone) =>
     timeZoneName: 'short',
   })
 
-function Group({ title, items, timeZone, video = false }) {
+function Group({ title, items, timeZone, video = false, owner = false }) {
   if (items.length === 0) return null
   return (
     <section className="appointments-group" aria-label={title}>
@@ -26,6 +26,15 @@ function Group({ title, items, timeZone, video = false }) {
           <li key={item.id} className="appointment">
             <span className="appointment-service">{item.service}</span>
             <span className="appointment-when">{when(item.starts_at, timeZone)}</span>
+            {owner && item.client && (
+              <span className="appointment-client">
+                {item.client.name || item.client.email}
+                <br />
+                {item.client.email}
+                {item.client.phone && ` · ${item.client.phone}`}
+              </span>
+            )}
+            {owner && item.note && <span className="appointment-note">“{item.note}”</span>}
             {video && item.video_url && (
               <a
                 className="appointment-video"
@@ -76,12 +85,14 @@ export default function AppointmentsList() {
 
   return (
     <div className="appointments">
-      <h1 className="appointments-title">Your appointments</h1>
+      <h1 className="appointments-title">
+        {state.isOwner ? 'All appointments' : 'Your appointments'}
+      </h1>
       {state.status === 'loading' && <p>Loading…</p>}
       {state.status === 'failed' && <p role="alert">{state.error}</p>}
       {state.status === 'ready' && state.appointments.length === 0 && (
         <p>
-          You have no appointments yet.{' '}
+          {state.isOwner ? 'There are no appointments yet.' : 'You have no appointments yet.'}{' '}
           <Link className="appointments-link" to="/schedule">
             Schedule a visit
           </Link>
@@ -90,8 +101,14 @@ export default function AppointmentsList() {
       )}
       {state.status === 'ready' && (
         <>
-          <Group title="Coming up" items={upcoming} timeZone={state.timeZone} video />
-          <Group title="Earlier" items={earlier} timeZone={state.timeZone} />
+          <Group
+            title="Coming up"
+            items={upcoming}
+            timeZone={state.timeZone}
+            video
+            owner={state.isOwner}
+          />
+          <Group title="Earlier" items={earlier} timeZone={state.timeZone} owner={state.isOwner} />
         </>
       )}
     </div>

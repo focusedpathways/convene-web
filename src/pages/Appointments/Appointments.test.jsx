@@ -174,3 +174,57 @@ test('an upcoming appointment shows its video link, and an earlier one does not'
   expect(links).toHaveLength(1)
   expect(links[0]).toHaveAttribute('href', 'https://x.daily.co/next')
 })
+
+test('an owner sees every booking with the client details', async () => {
+  const day = 24 * 60 * 60 * 1000
+  const at = (offset) => new Date(Date.now() + offset).toISOString()
+  routeFetch({
+    '/api/auth/login/': { token: 'abc', must_change_password: false, is_owner: true },
+    '/api/appointments/': {
+      time_zone: 'America/New_York',
+      is_owner: true,
+      appointments: [
+        {
+          id: 1,
+          service: 'Discovery call',
+          starts_at: at(2 * day),
+          ends_at: at(2 * day + 1800000),
+          status: 'booked',
+          video_url: null,
+          client: { name: 'Ada Lee', email: 'ada@example.com', phone: '407 555 0101' },
+          note: 'Bring questions',
+        },
+      ],
+    },
+  })
+  renderAt('/login')
+  fill('Email or username', 'owner')
+  fill('Password', 'a-long-test-passphrase')
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+
+  expect(await screen.findByRole('heading', { name: 'All appointments' })).toBeInTheDocument()
+  expect(await screen.findByText(/Ada Lee/)).toBeInTheDocument()
+  expect(screen.getByText(/ada@example.com · 407 555 0101/)).toBeInTheDocument()
+  expect(screen.getByText(/Bring questions/)).toBeInTheDocument()
+})
+
+test('a client does not see other details, and Sign out ends the session', async () => {
+  await logIn([])
+  expect(screen.queryByRole('heading', { name: 'All appointments' })).not.toBeInTheDocument()
+  const fetch = globalThis.fetch
+
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+  expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+  const call = fetch.mock.calls.find(([url]) => url === '/api/auth/logout/')
+  expect(call[1].method).toBe('POST')
+  expect(call[1].headers.Authorization).toBe('Token abc')
+  // Signed out: the account links are gone, and the appointments page asks to log in.
+  expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument()
+})
+
+test('the account links only show while logged in', () => {
+  routeFetch({})
+  renderAt('/login')
+  expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Appointments' })).not.toBeInTheDocument()
+})

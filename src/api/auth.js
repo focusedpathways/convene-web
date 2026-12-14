@@ -20,11 +20,16 @@ async function postAuth(path, body) {
   throw new Error(messages.join('\n'))
 }
 
-// Resolves with { token, mustChangePassword }: true while the password is still the one-time
-// one we emailed after a booking.
+// Resolves with { token, mustChangePassword, isOwner }: mustChangePassword is true while the
+// password is still the one-time one we emailed after a booking; isOwner is for the business
+// owner's account.
 export async function login(credentials) {
   const data = await postAuth('login', credentials)
-  return { token: data.token, mustChangePassword: data.must_change_password }
+  return {
+    token: data.token,
+    mustChangePassword: data.must_change_password,
+    isOwner: Boolean(data.is_owner),
+  }
 }
 
 export const signup = async (details) => (await postAuth('signup', details)).token
@@ -77,4 +82,13 @@ export async function changePassword(token, { currentPassword, newPassword }) {
       ? Object.values(data).flat().join('\n')
       : 'Something went wrong. Please try again.',
   )
+}
+
+// Ends the session on the server. The person is signed out here whatever the answer, so a
+// failure (such as no connection) is ignored.
+export async function logout(token) {
+  await fetch('/api/auth/logout/', {
+    method: 'POST',
+    headers: { Authorization: `Token ${token}` },
+  }).catch(() => null)
 }
