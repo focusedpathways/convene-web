@@ -106,7 +106,7 @@ test('login sends the credentials and goes to the appointments page', async () =
     username: 'sam',
     password: 'a-long-test-passphrase',
   })
-  expect(fetch.mock.calls[1][1].headers.Authorization).toBe('Token abc')
+  await waitFor(() => expect(fetch.mock.calls[1][1].headers.Authorization).toBe('Token abc'))
 })
 
 test('login shows the error from the API', async () => {

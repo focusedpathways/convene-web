@@ -14,7 +14,6 @@ const comingSoon = [
     'Cancel or reschedule',
     'Change or cancel a booking yourself, and see all bookings if you run the business.',
   ],
-  ['Video meetings', 'Meet your client by video from the appointment.'],
   [
     'Email notifications',
     'Send changes, cancellations and reminders automatically. Booking emails already go out.',

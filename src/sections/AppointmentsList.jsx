@@ -16,7 +16,7 @@ const when = (iso, timeZone) =>
     timeZoneName: 'short',
   })
 
-function Group({ title, items, timeZone }) {
+function Group({ title, items, timeZone, video = false }) {
   if (items.length === 0) return null
   return (
     <section className="appointments-group" aria-label={title}>
@@ -26,6 +26,21 @@ function Group({ title, items, timeZone }) {
           <li key={item.id} className="appointment">
             <span className="appointment-service">{item.service}</span>
             <span className="appointment-when">{when(item.starts_at, timeZone)}</span>
+            {video && item.video_url && (
+              <a
+                className="appointment-video"
+                href={item.video_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Join video meeting
+              </a>
+            )}
+            {item.status === 'reschedule' && (
+              <span className="appointment-status">
+                Paid: we will email you to choose a new time
+              </span>
+            )}
             {item.status === 'cancelled' && <span className="appointment-status">Cancelled</span>}
           </li>
         ))}
@@ -75,7 +90,7 @@ export default function AppointmentsList() {
       )}
       {state.status === 'ready' && (
         <>
-          <Group title="Coming up" items={upcoming} timeZone={state.timeZone} />
+          <Group title="Coming up" items={upcoming} timeZone={state.timeZone} video />
           <Group title="Earlier" items={earlier} timeZone={state.timeZone} />
         </>
       )}

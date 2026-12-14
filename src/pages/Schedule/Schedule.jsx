@@ -32,6 +32,7 @@ export default function Schedule() {
   const [error, setError] = useState('')
   const [booking, setBooking] = useState() // What the server answered, once saved.
   const [turnstileToken, setTurnstileToken] = useState('') // Proof from the bot check.
+  const [paidButLost, setPaidButLost] = useState(false) // Paid, but the held time was lost.
   const [checkAttempt, setCheckAttempt] = useState(0) // Bumped to start the bot check afresh.
 
   const chooseDate = (next) => {
@@ -78,6 +79,8 @@ export default function Schedule() {
       setStep('done')
     } catch (failure) {
       setError(failure.message)
+      // The money is kept and the owner will find a new time: nothing more to do here.
+      if (failure.code === 'time_lost') setPaidButLost(true)
       data.reload()
     }
     setSending(false)
@@ -156,16 +159,23 @@ export default function Schedule() {
           service={service}
           clientSecret={booking?.client_secret}
           formId={PAYMENT_FORM}
+          paid={paidButLost}
           error={error}
           onPaid={paid}
           onError={setError}
           onBusy={setSending}
         />
       ),
-      backLabel: 'Change details',
+      // Once paid, going back would mean paying a second time, so the only way out is Done.
+      backLabel: paidButLost ? undefined : 'Change details',
       back: 'details',
-      continueLabel: service?.price === undefined ? '' : `Pay ${priceLabel(service.price)}`,
-      form: PAYMENT_FORM,
+      continueLabel: paidButLost
+        ? 'Done'
+        : service?.price === undefined
+          ? ''
+          : `Pay ${priceLabel(service.price)}`,
+      continueTo: paidButLost ? '/' : undefined,
+      form: paidButLost ? undefined : PAYMENT_FORM,
       ready: !sending,
     },
     done: {

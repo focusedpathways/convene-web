@@ -1,0 +1,6 @@
+@reference "../../index.css";
+
+.meet-back {
+  @apply mt-auto flex justify-center;
+  padding: 4cqw 4.7cqw;
+}

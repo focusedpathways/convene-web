@@ -140,3 +140,37 @@ test('the log in page links to the forgotten password page', () => {
     '/forgot-password',
   )
 })
+
+test('an upcoming appointment shows its video link, and an earlier one does not', async () => {
+  const day = 24 * 60 * 60 * 1000
+  const at = (offset) => new Date(Date.now() + offset).toISOString()
+  await logIn([
+    {
+      id: 1,
+      service: 'Old chat',
+      starts_at: at(-3 * day),
+      ends_at: at(-3 * day + 1800000),
+      status: 'booked',
+      video_url: 'https://x.daily.co/old',
+    },
+    {
+      id: 2,
+      service: 'Next chat',
+      starts_at: at(2 * day),
+      ends_at: at(2 * day + 1800000),
+      status: 'booked',
+      video_url: 'https://x.daily.co/next',
+    },
+    {
+      id: 3,
+      service: 'No room',
+      starts_at: at(3 * day),
+      ends_at: at(3 * day + 1800000),
+      status: 'booked',
+      video_url: null,
+    },
+  ])
+  const links = await screen.findAllByRole('link', { name: 'Join video meeting' })
+  expect(links).toHaveLength(1)
+  expect(links[0]).toHaveAttribute('href', 'https://x.daily.co/next')
+})

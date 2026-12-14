@@ -35,3 +35,7 @@
 .appointments-link {
   @apply underline;
 }
+
+.appointment-video {
+  @apply mt-1 w-fit font-semibold underline;
+}

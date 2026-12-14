@@ -1,21 +1,26 @@
 import { dateKey } from '../utils/format.js'
 
-// Turns a failed answer into a message to show the person.
+// Turns a failed answer into an Error whose message can be shown to the person. `code` is the
+// server's own name for the problem, when it has one (such as 'time_lost').
 async function failure(response) {
   const data = await response?.json().catch(() => null)
+  const error = (message) => Object.assign(new Error(message), { code: data?.code })
   if (response?.status === 409) {
-    return data?.detail ?? 'That time was just taken. Please choose another.'
+    return error(data?.detail ?? 'That time was just taken. Please choose another.')
   }
-  if (response?.status === 429) return 'Too many tries. Please wait a while and try again.'
-  if (response?.status === 402) return data?.detail ?? 'The payment has not gone through yet.'
-  if (response?.status === 503 && data?.detail) return data.detail
+  if (response?.status === 429) return error('Too many tries. Please wait a while and try again.')
+  if (response?.status === 402)
+    return error(data?.detail ?? 'The payment has not gone through yet.')
+  if (response?.status === 503 && data?.detail) return error(data.detail)
   if (response?.status === 400 && data) {
-    return Object.values(data)
-      .flat()
-      .filter((message) => typeof message === 'string')
-      .join(' ')
+    return error(
+      Object.values(data)
+        .flat()
+        .filter((message) => typeof message === 'string')
+        .join(' '),
+    )
   }
-  return 'Something went wrong. Please try again.'
+  return error('Something went wrong. Please try again.')
 }
 
 // Sends a booking. Resolves when it is saved; rejects with a message to show the person.
@@ -39,7 +44,7 @@ export async function bookAppointment({ date, time, service, details, turnstileT
   }).catch(() => null)
 
   if (response?.ok) return response.json()
-  throw new Error(await failure(response))
+  throw await failure(response)
 }
 
 // Tells the server a held booking has been paid. The server asks Stripe itself before it
@@ -49,5 +54,5 @@ export async function confirmPayment(bookingId) {
     () => null,
   )
   if (response?.ok) return response.json()
-  throw new Error(await failure(response))
+  throw await failure(response)
 }

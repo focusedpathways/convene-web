@@ -12,6 +12,9 @@ export default function ScheduleConfirmed({ date, time, service, email, booking 
     title: `${service.title} with ${fullName}`,
     start: booking.starts_at,
     minutes: service.minutes,
+    // The video meeting, when there is one: shown in the calendar's location field.
+    location: booking.video_url ?? '',
+    description: booking.video_url ? `Join the video meeting: ${booking.video_url}` : '',
   })
 
   return (
@@ -24,7 +27,8 @@ export default function ScheduleConfirmed({ date, time, service, email, booking 
       </p>
       <p className="schedule-confirmed-note">
         {service.price !== undefined && 'Payment received. '}We have emailed the details to{' '}
-        <strong>{email}</strong>.
+        <strong>{email}</strong>, including your video meeting link. You can also find it under your
+        appointments once you log in.
       </p>
       <aside className="schedule-confirmed-notice">
         <p className="schedule-confirmed-notice-title">First booking? Check your email.</p>

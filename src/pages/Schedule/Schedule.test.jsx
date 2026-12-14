@@ -202,6 +202,26 @@ test('confirming a free session sends the booking with the bot check proof', asy
   expect(screen.getByText('First booking? Check your email.')).toBeInTheDocument()
 })
 
+test('the calendar file puts the video link in the location', async () => {
+  serve({
+    '/api/bookings/': {
+      body: {
+        id: 7,
+        starts_at: '2026-12-16T14:00:00Z',
+        video_url: 'https://x.daily.co/c-abc',
+      },
+      status: 201,
+    },
+  })
+  await walkToReview(/Discovery call/)
+  click('Confirm booking')
+  const calendar = await screen.findByRole('link', { name: 'Add to calendar' })
+  const ics = decodeURIComponent(calendar.getAttribute('href').split(',')[1])
+  expect(ics).toContain('LOCATION:https://x.daily.co/c-abc')
+  expect(ics).toContain('URL:https://x.daily.co/c-abc')
+  expect(ics).toContain('Join the video meeting: https://x.daily.co/c-abc')
+})
+
 test('a time that was just taken shows the message, and the times are loaded again', async () => {
   const fetch = serve({
     '/api/bookings/': {
@@ -246,6 +266,7 @@ test('a priced session is held, then paid for on its own step, then booked', asy
 
   expect(await screen.findByRole('region', { name: 'Payment' })).toBeInTheDocument()
   expect(screen.getByLabelText('Card number')).toBeInTheDocument()
+  expect(screen.getByText(/Payments are non-refundable/)).toBeInTheDocument()
   // Nothing is booked for good yet; the server only holds the time.
   expect(fetch.mock.calls.some(([url]) => url === '/api/bookings/9/confirm/')).toBe(false)
 
@@ -272,13 +293,13 @@ test('a declined card shows the reason and can be tried again', async () => {
   vi.unstubAllEnvs()
 })
 
-test('paying too late shows the refund message', async () => {
+test('paying too late keeps the payment and offers only Done', async () => {
   vi.stubEnv('VITE_STRIPE_PUBLISHABLE_KEY', 'pk_test_x')
   pay.mockResolvedValue({ paymentIntent: { status: 'succeeded' } })
   serve({
     '/api/bookings/': held,
     '/api/bookings/9/confirm/': {
-      body: { detail: 'You have been refunded in full. Please choose another time.' },
+      body: { code: 'time_lost', detail: 'Your payment is safe: we will email you a new time.' },
       status: 409,
     },
   })
@@ -286,7 +307,11 @@ test('paying too late shows the refund message', async () => {
   click('Continue to payment')
   await screen.findByRole('region', { name: 'Payment' })
   click('Pay $150')
-  expect(await screen.findByRole('alert')).toHaveTextContent('refunded in full')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Your payment is safe')
+  // Paying again or going back would charge twice, so only Done is left.
+  expect(screen.queryByRole('button', { name: 'Pay $150' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Change details' })).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Done' })).toBeInTheDocument()
   vi.unstubAllEnvs()
 })
 

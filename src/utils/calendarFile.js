@@ -11,8 +11,17 @@ const stamp = (date) =>
     .replace(/[-:]/g, '')
     .replace(/\.\d{3}/, '')
 
-// `start` is a Date (or anything `new Date` takes); `minutes` is the length.
-export function calendarFile({ id, title, description = '', start, minutes, now = new Date() }) {
+// `start` is a Date (or anything `new Date` takes); `minutes` is the length. `location` is where
+// to go, such as a video meeting address; calendar apps show it as a tappable link.
+export function calendarFile({
+  id,
+  title,
+  description = '',
+  location = '',
+  start,
+  minutes,
+  now = new Date(),
+}) {
   const begins = new Date(start)
   const ends = new Date(begins.getTime() + minutes * 60_000)
 
@@ -27,6 +36,7 @@ export function calendarFile({ id, title, description = '', start, minutes, now 
     `DTSTART:${stamp(begins)}`,
     `DTEND:${stamp(ends)}`,
     fold(`SUMMARY:${escape(title)}`),
+    ...(location ? [fold(`LOCATION:${escape(location)}`), fold(`URL:${location}`)] : []),
     ...(description ? [fold(`DESCRIPTION:${escape(description)}`)] : []),
     'END:VEVENT',
     'END:VCALENDAR',

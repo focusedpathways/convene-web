@@ -64,6 +64,7 @@ export default function SchedulePayment({
   service,
   clientSecret,
   formId,
+  paid,
   error,
   onPaid,
   onError,
@@ -78,8 +79,10 @@ export default function SchedulePayment({
         {service.title} · {dayLabel(date)}, {timeLabel(time.time)}
         <strong>{priceLabel(service.price)}</strong>
       </p>
-      <p className="schedule-payment-hold">We are holding this time for you for 15 minutes.</p>
-      {stripe ? (
+      <p className="schedule-payment-hold">
+        We are holding this time for you for 15 minutes. Payments are non-refundable.
+      </p>
+      {paid ? null : stripe ? (
         <Elements stripe={stripe} options={{ clientSecret, appearance }}>
           <PaymentForm formId={formId} onPaid={onPaid} onError={onError} onBusy={onBusy} />
         </Elements>

@@ -6,6 +6,7 @@ import Help from './pages/Help/Help.jsx'
 import ForgotPassword from './pages/ForgotPassword/ForgotPassword.jsx'
 import Home from './pages/Home/Home.jsx'
 import NotFound from './pages/NotFound/NotFound.jsx'
+import Meet from './pages/Meet/Meet.jsx'
 import Login from './pages/Login/Login.jsx'
 import ResetPassword from './pages/ResetPassword/ResetPassword.jsx'
 import Schedule from './pages/Schedule/Schedule.jsx'
@@ -16,6 +17,7 @@ export default function App() {
     <Routes>
       <Route index element={<Home />} />
       <Route path="schedule" element={<Schedule />} />
+      <Route path="meet/:room" element={<Meet />} />
       <Route element={<Layout />}>
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<Signup />} />
