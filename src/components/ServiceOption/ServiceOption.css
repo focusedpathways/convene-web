@@ -26,6 +26,15 @@
   font-size: clamp(0.7rem, 3.1cqw, 1rem);
 }
 
+/* Cannot be chosen at this time: quiet, with the reason showing. */
+.service-option:disabled {
+  @apply border-mist cursor-default opacity-60;
+}
+
+.service-option-reason {
+  @apply font-normal;
+}
+
 /* Chosen: dark fill, so the text swaps to light. */
 .service-option.selected {
   @apply bg-navy text-ivory;

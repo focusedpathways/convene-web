@@ -1,0 +1,25 @@
+@reference "../index.css";
+
+.schedule-payment {
+  margin: 0 7cqw;
+}
+
+.schedule-payment-summary {
+  @apply text-navy flex items-baseline justify-between font-semibold;
+  gap: 3cqw;
+  font-size: clamp(0.8rem, 3.8cqw, 1.2rem);
+  line-height: 1.3;
+}
+
+.schedule-payment-hold {
+  @apply text-slate-brand;
+  font-size: clamp(0.75rem, 3.2cqw, 1rem);
+  margin: 1.5cqw 0 3.5cqw;
+}
+
+.schedule-payment-error {
+  @apply text-center font-semibold;
+  color: #9b1c1c;
+  font-size: clamp(0.75rem, 3.3cqw, 1.05rem);
+  margin-top: 2.5cqw;
+}

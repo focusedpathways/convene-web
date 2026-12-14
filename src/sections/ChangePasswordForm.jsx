@@ -26,7 +26,7 @@ export default function ChangePasswordForm() {
         currentPassword: form.currentPassword,
         newPassword: form.newPassword,
       })
-      navigate('/')
+      navigate('/appointments')
     } catch (failure) {
       setError(failure.message)
       setSubmitting(false)

@@ -1,0 +1,6 @@
+@reference "../../index.css";
+
+/* Empty most of the time, so it takes no room; it grows only if Cloudflare asks a question. */
+.turnstile {
+  @apply flex justify-center;
+}

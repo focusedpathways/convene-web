@@ -29,6 +29,39 @@ export async function login(credentials) {
 
 export const signup = async (details) => (await postAuth('signup', details)).token
 
+// Asks for a reset link by email. It answers the same whether or not the email has an account.
+export async function requestPasswordReset({ email, turnstileToken }) {
+  const response = await fetch('/api/auth/reset/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, turnstile_token: turnstileToken }),
+  }).catch(() => null)
+  if (response?.status === 204) return
+
+  const data = await response?.json().catch(() => null)
+  throw new Error(
+    data?.turnstile_token?.[0] ??
+      (response?.status === 429
+        ? 'Too many tries. Please wait a while and try again.'
+        : 'Something went wrong. Please try again.'),
+  )
+}
+
+// Sets the new password from the link in the email.
+export async function confirmPasswordReset({ uid, token, newPassword }) {
+  const response = await fetch('/api/auth/reset/confirm/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ uid, token, new_password: newPassword }),
+  }).catch(() => null)
+  if (response?.status === 204) return
+
+  const data = await response?.json().catch(() => null)
+  throw new Error(
+    data?.detail ?? data?.new_password?.join('\n') ?? 'Something went wrong. Please try again.',
+  )
+}
+
 // Rejects with a message to show the person.
 export async function changePassword(token, { currentPassword, newPassword }) {
   const response = await fetch('/api/auth/password/', {

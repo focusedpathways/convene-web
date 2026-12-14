@@ -1,0 +1,50 @@
+@reference "../../index.css";
+
+/* Zero height, stuck to the bottom of the scrolling card, so it never changes the layout. */
+.scroll-hint {
+  @apply pointer-events-none sticky z-10 self-stretch;
+  bottom: 3cqw;
+  height: 0;
+  flex: none;
+}
+
+.scroll-hint-pill {
+  @apply bg-navy text-ivory absolute flex items-center font-semibold shadow-lg;
+  left: 50%;
+  bottom: 0;
+  gap: 1.5cqw;
+  padding: 1.6cqw 3.8cqw;
+  border-radius: 999px;
+  font-size: clamp(0.7rem, 3.1cqw, 1rem);
+  line-height: 1;
+  /* Never moved outside the card when hidden: that would add scrolling room of its own. */
+  transform: translate(-50%, 0) scale(0.92);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
+}
+
+.scroll-hint-pill.visible {
+  @apply pointer-events-auto cursor-pointer;
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-hint-pill svg {
+  @apply fill-none stroke-current;
+  width: 1.2em;
+  height: 1.2em;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-pill {
+    transition: none;
+  }
+}

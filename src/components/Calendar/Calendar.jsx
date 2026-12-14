@@ -5,7 +5,8 @@ const weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
 // A month grid. `isAvailable(date)` says which days can be chosen; `value` is the chosen date.
-export default function Calendar({ value, onChange, isAvailable, today = new Date() }) {
+// `last` is the final day worth showing, so the arrows do not wander on past it.
+export default function Calendar({ value, onChange, isAvailable, last, today = new Date() }) {
   const [month, setMonth] = useState(
     new Date((value ?? today).getFullYear(), (value ?? today).getMonth(), 1),
   )
@@ -15,6 +16,7 @@ export default function Calendar({ value, onChange, isAvailable, today = new Dat
   const days = new Date(year, month.getMonth() + 1, 0).getDate()
   const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)]
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1)
+  const lastMonth = last && new Date(last.getFullYear(), last.getMonth(), 1)
 
   const move = (by) => setMonth(new Date(year, month.getMonth() + by, 1))
 
@@ -37,6 +39,7 @@ export default function Calendar({ value, onChange, isAvailable, today = new Dat
           type="button"
           className="calendar-step"
           aria-label="Next month"
+          disabled={lastMonth !== undefined && month >= lastMonth}
           onClick={() => move(1)}
         >
           ›

@@ -4,11 +4,16 @@ const comingSoon = [
   ['Sign out', 'End your session with a button.'],
   [
     'Booking a visit',
-    'Free sessions can be booked with Schedule a visit on the contact card. Paid sessions cannot be booked yet, because payment is not set up.',
+    'Free sessions can be booked with Schedule a visit on the contact card. Paid sessions are paid for by card in the same card, after the review step: your time is held for 15 minutes while you pay.',
   ],
-  ['Services', 'Set up the appointment types you offer and how long each one lasts.'],
-  ['Availability', 'Choose the hours when you can be booked.'],
-  ['Appointments', 'Let clients book a time, and view, reschedule or cancel bookings.'],
+  [
+    'Services and hours',
+    'Set up the sessions you offer and the hours you can be booked, on a screen of their own.',
+  ],
+  [
+    'Cancel or reschedule',
+    'Change or cancel a booking yourself, and see all bookings if you run the business.',
+  ],
   ['Video meetings', 'Meet your client by video from the appointment.'],
   [
     'Email notifications',

@@ -1,0 +1,37 @@
+@reference "../index.css";
+
+.appointments {
+  @apply mx-auto max-w-xl;
+}
+
+.appointments-title {
+  @apply mb-6 text-3xl font-bold;
+}
+
+.appointments-group {
+  @apply mb-8;
+}
+
+.appointments-heading {
+  @apply mb-3 text-sm font-semibold tracking-wide uppercase;
+}
+
+.appointments-items {
+  @apply flex flex-col gap-3;
+}
+
+.appointment {
+  @apply flex flex-col rounded-lg border border-gray-300 px-4 py-3;
+}
+
+.appointment-service {
+  @apply font-semibold;
+}
+
+.appointment-status {
+  @apply text-sm text-gray-600;
+}
+
+.appointments-link {
+  @apply underline;
+}

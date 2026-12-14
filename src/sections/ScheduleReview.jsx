@@ -1,15 +1,21 @@
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
-import { timeLabel } from '../data/availability.js'
-import { durationLabel, priceLabel } from '../data/services.js'
+import Turnstile from '../components/Turnstile/Turnstile.jsx'
+import { dayLabel, durationLabel, priceLabel, timeLabel } from '../utils/format.js'
 import './ScheduleReview.css'
 
-// A last look at the booking before it is confirmed.
-export default function ScheduleReview({ date, time, service, details, error }) {
+// A last look at the booking before it is confirmed. `onToken` receives the bot check's proof,
+// which works once, so a new `checkAttempt` number starts the check again.
+export default function ScheduleReview({
+  date,
+  time,
+  service,
+  details,
+  error,
+  onToken,
+  checkAttempt,
+}) {
   const rows = [
-    [
-      'When',
-      `${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, ${timeLabel(time)}`,
-    ],
+    ['When', `${dayLabel(date)}, ${timeLabel(time.time)}`],
     ['Session', `${service.title} · ${durationLabel(service.minutes)}`],
     ['Cost', service.price === undefined ? 'No charge' : priceLabel(service.price)],
     ['Name', `${details.firstName} ${details.lastName}`.trim()],
@@ -34,6 +40,7 @@ export default function ScheduleReview({ date, time, service, details, error }) 
           {error}
         </p>
       )}
+      <Turnstile key={checkAttempt} onToken={onToken} />
     </section>
   )
 }

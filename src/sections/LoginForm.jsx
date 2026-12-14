@@ -21,7 +21,7 @@ export default function LoginForm() {
       const { token, mustChangePassword } = await login(form)
       setToken(token)
       // After a booking, the first login is with the emailed one-time password.
-      navigate(mustChangePassword ? '/password' : '/')
+      navigate(mustChangePassword ? '/password' : '/appointments')
     } catch (failure) {
       setError(failure.message)
       setSubmitting(false)
@@ -46,6 +46,11 @@ export default function LoginForm() {
         )}
         <Button disabled={submitting}>Log in</Button>
       </form>
+      <p className="login-switch">
+        <Link className="login-link" to="/forgot-password">
+          Forgot your password?
+        </Link>
+      </p>
       <p className="login-switch">
         No account?{' '}
         <Link className="login-link" to="/signup">
