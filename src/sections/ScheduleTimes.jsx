@@ -1,7 +1,5 @@
-import { openTimes } from '../data/availability.js'
+import { openTimes, timeLabel } from '../data/availability.js'
 import './ScheduleTimes.css'
-
-const label = (hour) => `${hour % 12 || 12}:00 ${hour < 12 ? 'am' : 'pm'}`
 
 export default function ScheduleTimes({ date, time, onChange }) {
   const times = date ? openTimes(date) : []
@@ -22,7 +20,7 @@ export default function ScheduleTimes({ date, time, onChange }) {
                 aria-pressed={hour === time}
                 onClick={() => onChange(hour)}
               >
-                {label(hour)}
+                {timeLabel(hour)}
               </button>
             ))}
           </div>

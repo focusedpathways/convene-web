@@ -18,8 +18,10 @@ export default function LoginForm() {
     setError('')
     setSubmitting(true)
     try {
-      setToken(await login(form))
-      navigate('/')
+      const { token, mustChangePassword } = await login(form)
+      setToken(token)
+      // After a booking, the first login is with the emailed one-time password.
+      navigate(mustChangePassword ? '/password' : '/')
     } catch (failure) {
       setError(failure.message)
       setSubmitting(false)
@@ -30,7 +32,7 @@ export default function LoginForm() {
     <div className="login">
       <h1 className="login-title">Log in</h1>
       <form className="login-form" onSubmit={handleSubmit}>
-        <FormField label="Username" name="username" autoComplete="username" />
+        <FormField label="Email or username" name="username" autoComplete="username" />
         <FormField
           label="Password"
           name="password"

@@ -17,8 +17,11 @@ export default function HelpContactCard() {
         </li>
       </ul>
       <p>
-        Schedule a visit opens a calendar where you can pick a day and a time, but it does not book
-        anything yet. A saved contact does not change when the card is updated.
+        Schedule a visit opens a calendar where you pick a day, a time and a session, enter your
+        first and last name, email and any notes, and review everything before confirming. Free
+        sessions are booked right away, a confirmation is emailed, and an Add to calendar button
+        saves the visit to your calendar; paid sessions cannot be booked yet. A saved contact does
+        not change when the card is updated.
       </p>
     </section>
   )

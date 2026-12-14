@@ -2,17 +2,4 @@
 
 .schedule-calendar {
   margin: 0 7cqw;
-  padding-top: 0;
-}
-
-.schedule-title {
-  @apply text-slate-brand text-center font-semibold tracking-wide uppercase;
-  font-size: clamp(0.7rem, 3cqw, 0.95rem);
-  margin-bottom: 1.5cqw;
-}
-
-@media (max-width: 40rem) and (orientation: portrait) {
-  .schedule-title {
-    margin-bottom: 3cqw;
-  }
 }

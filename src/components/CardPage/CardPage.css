@@ -1,9 +1,16 @@
 @reference "../../index.css";
 
+/* The dark color also paints behind the page itself, so no other color shows at the edges
+   of the window (or when a browser overscrolls). */
+html:has(.card-page) {
+  @apply bg-slate-brand;
+}
+
 .card-page {
-  @apply bg-slate-brand font-brand flex flex-col items-center justify-center overflow-x-hidden;
-  /* Fills the window; only grows past it (and the page scrolls) if the card cannot fit. */
-  min-height: 100dvh;
+  @apply bg-slate-brand font-brand flex flex-col items-center justify-center overflow-hidden;
+  width: 100%;
+  height: 100vh; /* older browsers */
+  height: 100dvh;
   --card-ratio: 0.685;
   /* The height left over is for the footer and the page margins. */
   --card-width: min(100vw - 1.5rem, (100dvh - 4.5rem) * var(--card-ratio), 34rem);
@@ -11,9 +18,10 @@
 
 /* The card keeps the mockup's shape and shrinks to fit the window in both directions. */
 .card {
-  /* Grows taller if someone's details are too long to fit, so the card itself never scrolls. */
-  @apply bg-ivory flex flex-col;
-  overflow: clip;
+  /* Scrolls only if someone's details are too long to fit, so nothing is cut off. */
+  @apply bg-ivory flex flex-col overflow-x-hidden overflow-y-auto;
+  /* No visible scrollbar, so it never stacks with the browser's own. */
+  scrollbar-width: none;
   container-type: inline-size;
   width: var(--card-width);
   flex-shrink: 0;
@@ -36,7 +44,7 @@
 /* Very short screens, such as a sideways phone: scroll instead of cutting off the buttons. */
 @media (max-height: 32rem) {
   .card-page {
-    @apply justify-start;
+    @apply justify-start overflow-y-auto;
     --card-width: min(100vw - 1.5rem, 24rem);
     padding-bottom: 0.75rem;
   }
@@ -45,4 +53,8 @@
     aspect-ratio: auto;
     margin: 0.75rem 0 0;
   }
+}
+
+.card::-webkit-scrollbar {
+  display: none;
 }

@@ -1,0 +1,13 @@
+@reference "../../index.css";
+
+.step-title {
+  @apply text-slate-brand text-center font-semibold tracking-wide uppercase;
+  font-size: clamp(0.7rem, 3cqw, 0.95rem);
+  margin-bottom: 1.5cqw;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .step-title {
+    margin-bottom: 3cqw;
+  }
+}

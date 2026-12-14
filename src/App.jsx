@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
+import ChangePassword from './pages/ChangePassword/ChangePassword.jsx'
 import Help from './pages/Help/Help.jsx'
 import Home from './pages/Home/Home.jsx'
 import NotFound from './pages/NotFound/NotFound.jsx'
@@ -15,6 +16,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="login" element={<Login />} />
         <Route path="signup" element={<Signup />} />
+        <Route path="password" element={<ChangePassword />} />
         <Route path="help" element={<Help />} />
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -1,0 +1,51 @@
+@reference "../../index.css";
+
+.service-option {
+  @apply text-navy border-navy flex w-full cursor-pointer flex-col rounded-lg border-2 text-left;
+  gap: 0.4cqw;
+  padding: 2cqw 3cqw;
+}
+
+.service-option:hover:not(.selected) {
+  @apply bg-mist/40;
+}
+
+.service-option-title {
+  @apply font-semibold;
+  font-size: clamp(0.85rem, 4cqw, 1.25rem);
+}
+
+.service-option-description {
+  @apply text-slate-brand;
+  font-size: clamp(0.7rem, 3.1cqw, 1rem);
+  line-height: 1.3;
+}
+
+.service-option-meta {
+  @apply font-semibold;
+  font-size: clamp(0.7rem, 3.1cqw, 1rem);
+}
+
+/* Chosen: dark fill, so the text swaps to light. */
+.service-option.selected {
+  @apply bg-navy text-ivory;
+}
+
+.service-option.selected .service-option-description {
+  @apply text-mist;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .service-option {
+    gap: 1cqw;
+    padding: 3cqw 4cqw;
+  }
+}
+
+/* Shorter screens: tighter, so the list still fits. */
+@media (max-height: 40rem) {
+  .service-option {
+    gap: 0.3cqw;
+    padding: 1.4cqw 3cqw;
+  }
+}

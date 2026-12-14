@@ -1,15 +1,27 @@
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import './ScheduleActions.css'
 
-// Continue stays off until a time is chosen. The details step comes next and is not built yet.
-export default function ScheduleActions({ ready, onContinue }) {
+// Back goes to the card on the first step (`backTo`), or to the step before (`onBack`); with no
+// `backLabel` there is no back button. Continue stays off until the step has what it needs, and
+// can be a link (`continueTo`) when it leaves the page.
+export default function ScheduleActions({
+  backLabel,
+  backTo,
+  onBack,
+  continueLabel = 'Continue',
+  continueTo,
+  ready,
+  onContinue,
+}) {
   return (
-    <nav className="schedule-actions" aria-label="Actions">
-      <ActionLink variant="text" to="/">
-        Back to card
-      </ActionLink>
-      <ActionLink disabled={!ready} onClick={onContinue}>
-        Continue
+    <nav className={`schedule-actions${backLabel ? '' : ' single'}`} aria-label="Actions">
+      {backLabel && (
+        <ActionLink variant="text" to={backTo} onClick={onBack}>
+          {backLabel}
+        </ActionLink>
+      )}
+      <ActionLink to={continueTo} disabled={!ready} onClick={onContinue}>
+        {continueLabel}
       </ActionLink>
     </nav>
   )

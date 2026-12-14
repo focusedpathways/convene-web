@@ -25,4 +25,7 @@ export function openTimes(date, today = new Date()) {
 
 export const hasOpenTimes = (date, today) => openTimes(date, today).length > 0
 
+// 24-hour start time as text, such as 13 -> "1:00 pm".
+export const timeLabel = (hour) => `${hour % 12 || 12}:00 ${hour < 12 ? 'am' : 'pm'}`
+
 export { dateKey }

@@ -1,0 +1,44 @@
+@reference "../index.css";
+
+.schedule-confirmed {
+  @apply text-center;
+  margin: 0 7cqw;
+}
+
+.schedule-confirmed-when {
+  @apply text-navy font-semibold;
+  font-size: clamp(0.9rem, 4.4cqw, 1.4rem);
+  line-height: 1.4;
+  margin-top: 3cqw;
+}
+
+.schedule-confirmed-note {
+  @apply text-slate-brand wrap-anywhere;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+  line-height: 1.4;
+  margin-top: 5cqw;
+}
+
+.schedule-confirmed-notice {
+  @apply bg-mist/40 border-navy text-navy rounded-xl border-l-4 text-left;
+  margin-top: 4cqw;
+  padding: 3.5cqw 4cqw;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+  line-height: 1.4;
+}
+
+.schedule-confirmed-notice-title {
+  @apply font-bold;
+  font-size: clamp(0.85rem, 4cqw, 1.3rem);
+  margin-bottom: 1cqw;
+}
+
+.schedule-confirmed-calendar {
+  @apply flex justify-center;
+  margin-top: 5cqw;
+}
+
+/* A comfortable width, not the whole card. */
+.schedule-confirmed-calendar .action-link {
+  min-width: 55cqw;
+}

@@ -1,0 +1,34 @@
+@reference "../index.css";
+
+.schedule-review {
+  margin: 0 7cqw;
+}
+
+.schedule-review-list {
+  @apply bg-mist/30 flex flex-col rounded-xl;
+  gap: 2cqw;
+  padding: 3.5cqw 4cqw;
+}
+
+.schedule-review-row {
+  @apply grid;
+  grid-template-columns: 18cqw minmax(0, 1fr);
+  gap: 3cqw;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+  line-height: 1.3;
+}
+
+.schedule-review-row dt {
+  @apply text-slate-brand;
+}
+
+.schedule-review-row dd {
+  @apply text-navy font-semibold wrap-anywhere;
+}
+
+.schedule-review-error {
+  @apply text-center font-semibold;
+  color: #9b1c1c;
+  font-size: clamp(0.75rem, 3.3cqw, 1.05rem);
+  margin-top: 2.5cqw;
+}

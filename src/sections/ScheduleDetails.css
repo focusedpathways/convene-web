@@ -1,0 +1,21 @@
+@reference "../index.css";
+
+.schedule-details {
+  margin: 0 7cqw;
+}
+
+.schedule-details-names {
+  @apply grid grid-cols-2;
+  gap: 2.5cqw;
+}
+
+.schedule-details-fields {
+  @apply flex flex-col;
+  gap: 2cqw;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .schedule-details-fields {
+    gap: 3cqw;
+  }
+}

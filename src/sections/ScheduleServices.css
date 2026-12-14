@@ -1,0 +1,28 @@
+@reference "../index.css";
+
+.schedule-services {
+  margin: 0 7cqw;
+}
+
+.schedule-services-when {
+  @apply text-navy text-center font-semibold;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+  margin-bottom: 3cqw;
+}
+
+.schedule-services-list {
+  @apply flex flex-col;
+  gap: 2cqw;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .schedule-services-list {
+    gap: 3cqw;
+  }
+}
+
+@media (max-height: 40rem) {
+  .schedule-services-list {
+    gap: 1.4cqw;
+  }
+}

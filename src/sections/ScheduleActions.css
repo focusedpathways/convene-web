@@ -5,3 +5,8 @@
   gap: 2.5cqw;
   padding: 3cqw 4.7cqw 4cqw;
 }
+
+/* One button, such as Done: it takes the whole row. */
+.schedule-actions.single {
+  @apply grid-cols-1;
+}

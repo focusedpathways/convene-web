@@ -1,0 +1,30 @@
+@reference "../../index.css";
+
+.card-field {
+  @apply flex flex-col;
+  gap: 0.6cqw;
+}
+
+.card-field-label {
+  @apply text-navy font-semibold;
+  font-size: clamp(0.7rem, 3.1cqw, 1rem);
+}
+
+.card-field-optional {
+  @apply text-slate-brand font-normal;
+}
+
+.card-field-input {
+  @apply text-navy border-slate-brand/40 bg-ivory w-full rounded-lg border;
+  padding: 1.5cqw 2.5cqw;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+}
+
+.card-field-input:focus {
+  @apply border-navy outline-navy outline-2;
+  outline-offset: 0;
+}
+
+textarea.card-field-input {
+  @apply resize-none;
+}
