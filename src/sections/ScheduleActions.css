@@ -1,0 +1,7 @@
+@reference "../index.css";
+
+.schedule-actions {
+  @apply mt-auto grid grid-cols-2 items-center;
+  gap: 2.5cqw;
+  padding: 3cqw 4.7cqw 4cqw;
+}

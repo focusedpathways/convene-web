@@ -131,3 +131,23 @@ test('help page is reachable at /help', () => {
   renderAt('/help')
   expect(screen.getByRole('heading', { level: 1, name: 'Help' })).toBeInTheDocument()
 })
+
+test('schedule page shows the card with a calendar and times for a chosen day', () => {
+  renderAt('/schedule')
+  expect(screen.getByRole('img', { name: 'Ryan McCollum' })).toBeInTheDocument()
+  const continueButton = screen.getByRole('button', { name: 'Continue' })
+  expect(continueButton).toBeDisabled()
+
+  const days = screen.getAllByRole('button').filter((b) => b.className.includes('calendar-day'))
+  fireEvent.click(days.find((day) => !day.disabled))
+  fireEvent.click(screen.getAllByRole('button', { name: /^\d+:00 [ap]m$/ })[0])
+  expect(continueButton).toBeEnabled()
+})
+
+test('schedule a visit on the home card opens the schedule page', () => {
+  renderAt('/')
+  expect(screen.getByRole('link', { name: 'Schedule a visit' })).toHaveAttribute(
+    'href',
+    '/schedule',
+  )
+})

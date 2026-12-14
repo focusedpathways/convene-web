@@ -1,0 +1,46 @@
+@reference "../index.css";
+
+.schedule-times {
+  margin: 0 7cqw;
+  padding: 2cqw 0 0;
+}
+
+.schedule-times-day {
+  @apply text-navy text-center font-semibold;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+  margin-bottom: 1.5cqw;
+}
+
+.schedule-times-hint {
+  @apply text-slate-brand text-center;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+}
+
+.schedule-times-list {
+  @apply grid grid-cols-4;
+  gap: 1.5cqw;
+}
+
+.schedule-time {
+  @apply text-navy border-navy cursor-pointer rounded-lg border-2 font-semibold;
+  padding: 1.2cqw 0;
+  font-size: clamp(0.7rem, 3cqw, 1rem);
+}
+
+.schedule-time:hover:not(.selected) {
+  @apply bg-mist/40;
+}
+
+.schedule-time.selected {
+  @apply bg-navy text-ivory;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .schedule-times {
+    padding-top: 5cqw;
+  }
+
+  .schedule-time {
+    padding: 2cqw 0;
+  }
+}

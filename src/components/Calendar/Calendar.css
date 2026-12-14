@@ -1,0 +1,74 @@
+@reference "../../index.css";
+
+.calendar-header {
+  @apply text-navy flex items-center justify-between;
+  margin-bottom: 0.5cqw;
+}
+
+.calendar-header h2 {
+  @apply font-semibold;
+  font-size: clamp(0.9rem, 4.4cqw, 1.4rem);
+}
+
+.calendar-step {
+  @apply text-navy cursor-pointer rounded-full leading-none;
+  width: 7cqw;
+  height: 7cqw;
+  font-size: clamp(1.1rem, 6cqw, 1.8rem);
+}
+
+.calendar-step:hover:not(:disabled) {
+  @apply bg-mist/40;
+}
+
+.calendar-step:disabled {
+  @apply cursor-default opacity-25;
+}
+
+.calendar-grid {
+  @apply grid grid-cols-7;
+  gap: 0.3cqw 0;
+}
+
+.calendar-weekday {
+  @apply text-slate-brand text-center font-semibold;
+  font-size: clamp(0.7rem, 3.2cqw, 1rem);
+  padding-bottom: 0.2cqw;
+}
+
+.calendar-day {
+  @apply text-navy mx-auto cursor-pointer rounded-full font-semibold;
+  width: 6cqw;
+  height: 6cqw;
+  font-size: clamp(0.8rem, 3.8cqw, 1.2rem);
+}
+
+.calendar-day:hover:not(:disabled):not(.selected) {
+  @apply bg-mist/50;
+}
+
+/* Days that cannot be chosen are plain and quiet. */
+.calendar-day:disabled {
+  @apply text-slate-brand/40 cursor-default font-normal;
+}
+
+.calendar-day.selected {
+  @apply bg-navy text-ivory;
+}
+
+/* Phones held upright: the card is taller, so the days get more room. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .calendar-grid {
+    gap: 1.2cqw 0;
+  }
+
+  .calendar-day {
+    width: 8.6cqw;
+    height: 8.6cqw;
+  }
+
+  .calendar-step {
+    width: 9cqw;
+    height: 9cqw;
+  }
+}

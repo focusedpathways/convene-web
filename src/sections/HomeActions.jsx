@@ -5,8 +5,7 @@ import { contactFile } from '../utils/contactFile.js'
 import { imageDataUrl } from '../utils/imageDataUrl.js'
 import './HomeActions.css'
 
-// TODO: replace '#' once booking is built.
-export default function HomeActions({ person = profile, scheduleUrl = '#' }) {
+export default function HomeActions({ person = profile }) {
   const [photo, setPhoto] = useState()
 
   // Load the photo ahead of time so it is ready when Save to contacts is selected.
@@ -32,7 +31,7 @@ export default function HomeActions({ person = profile, scheduleUrl = '#' }) {
 
   return (
     <nav className="actions" aria-label="Actions">
-      <ActionLink href={scheduleUrl}>Schedule a visit</ActionLink>
+      <ActionLink to="/schedule">Schedule a visit</ActionLink>
       <div className="actions-row">
         <ActionLink
           variant="outline"

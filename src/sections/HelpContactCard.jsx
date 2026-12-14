@@ -17,8 +17,8 @@ export default function HelpContactCard() {
         </li>
       </ul>
       <p>
-        Schedule a visit does not book anything yet. A saved contact does not change when the card
-        is updated.
+        Schedule a visit opens a calendar where you can pick a day and a time, but it does not book
+        anything yet. A saved contact does not change when the card is updated.
       </p>
     </section>
   )

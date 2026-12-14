@@ -1,71 +1,26 @@
 @reference "../../index.css";
 
-.home {
-  @apply bg-slate-brand font-brand flex flex-col items-center justify-center overflow-hidden;
-  height: 100dvh;
-  --card-ratio: 0.685;
-  /* The height left over is for the footer and the page margins. */
-  --card-width: min(100vw - 1.5rem, (100dvh - 4.5rem) * var(--card-ratio), 34rem);
-}
-
-/* The card keeps the mockup's shape and shrinks to fit the window in both directions. */
-.home-card {
-  /* Scrolls only if someone's details are too long to fit, so nothing is cut off. */
-  @apply bg-ivory flex flex-col overflow-x-hidden overflow-y-auto;
-  container-type: inline-size;
-  width: var(--card-width);
-  flex-shrink: 0;
-  aspect-ratio: var(--card-ratio);
-  border-radius: 1.25rem;
-  /* Faint light edge (Mist) and soft shadow, so the dark top stands out from the page. */
-  box-shadow:
-    0 0 0 1px rgb(199 209 219 / 0.3),
-    0 1.25rem 3rem rgb(0 0 0 / 0.45);
-}
-
-/* Phones held upright: the taller card from the mobile mockup. */
-@media (max-width: 40rem) and (orientation: portrait) {
-  .home {
-    --card-ratio: 0.522;
-    --card-width: min(100vw - 1.5rem, (100dvh - 3rem) * var(--card-ratio), 34rem);
-  }
-}
-
 /* Shorter screens: tighter spacing so nothing is cut off. */
 @media (max-height: 40rem) {
-  .home-card .introduction {
+  .card .introduction {
     gap: 1cqw;
     padding: 0.5cqw 0 3cqw;
   }
 
-  .home-card .contact-link {
+  .card .contact-link {
     line-height: 1.65;
   }
 
-  .home-card .contact-details-panel {
+  .card .contact-details-panel {
     padding-top: 1.8cqw;
   }
 
-  .home-card .contact-details-panel {
+  .card .contact-details-panel {
     padding-bottom: 1.8cqw;
   }
 
-  .home-card .actions {
+  .card .actions {
     gap: 2cqw;
     padding-block: 3cqw 2.5cqw;
-  }
-}
-
-/* Very short screens, such as a sideways phone: scroll instead of cutting off the buttons. */
-@media (max-height: 32rem) {
-  .home {
-    @apply justify-start overflow-y-auto;
-    --card-width: min(100vw - 1.5rem, 24rem);
-    padding-bottom: 0.75rem;
-  }
-
-  .home-card {
-    aspect-ratio: auto;
-    margin: 0.75rem 0 0;
   }
 }
