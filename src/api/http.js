@@ -1,8 +1,10 @@
 import axios from 'axios'
 
 // The one axios instance every call to the server goes through. Tests swap its adapter to stand
-// in for the server (see src/test/api.js).
-export const http = axios.create()
+// in for the server (see src/test/api.js). Paths are written as /api/...; VITE_API_URL is the
+// server's address when the site is hosted apart from it (such as on GitHub Pages) and is empty
+// when the same address serves both (development and the live site).
+export const http = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? '' })
 
 // What every call needs to say who is asking.
 export const authHeader = (token) => (token ? { Authorization: `Token ${token}` } : {})
