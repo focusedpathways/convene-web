@@ -11,8 +11,8 @@ export default function HelpCommonQuestions() {
       <h3 className="help-question">Why can I not pick a day or time?</h3>
       <p>
         Only days and times the business is open are offered, and a time must be at least 24 hours
-        away and within the next 60 days. Times already booked, or held for someone who is paying,
-        are not shown.
+        away and no further ahead than the business allows. Times already booked, or held for
+        someone who is paying, are not shown.
       </p>
       <h3 className="help-question">I did not get my email</h3>
       <p>

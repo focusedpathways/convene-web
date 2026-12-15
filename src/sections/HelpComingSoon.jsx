@@ -2,22 +2,17 @@ import './HelpComingSoon.css'
 
 const comingSoon = [
   [
-    'Services and hours',
-    'Set up the sessions you offer and the hours you can be booked, on a screen of their own.',
+    'Services',
+    'Set up the sessions you offer, their lengths and prices, on a screen of their own. For now they are set up behind the scenes.',
   ],
   [
-    'Cancel or reschedule',
-    'Change or cancel a booking yourself, and let the owner change any booking. Payments stay non-refundable.',
-  ],
-  [
-    'Email notifications',
-    'Send changes, cancellations and reminders automatically. Booking, password and payment emails already go out.',
+    'Reminders',
+    'Send reminders before a visit automatically. Booking, change, cancellation, password and payment emails already go out.',
   ],
   [
     'More than one owner',
     'Today each installation of the app is run by one owner. Support for several owners, and for several businesses, is planned.',
   ],
-  ['Your branding', 'Show your business name, logo and color to your clients.'],
 ]
 
 export default function HelpComingSoon() {
