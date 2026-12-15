@@ -4,6 +4,7 @@ import { useBrand } from '../brand/BrandContext.js'
 import { isBrandSet } from '../brand/isBrandSet.js'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
+import SettingsVideoMinutes from './SettingsVideoMinutes.jsx'
 import './Settings.css'
 
 const SET_UP = {
@@ -52,6 +53,7 @@ export default function SettingsMenu() {
           </li>
         ))}
       </ul>
+      <SettingsVideoMinutes />
       <nav className="settings-actions" aria-label="Actions">
         <ActionLink variant="text" to="/appointments">
           Back

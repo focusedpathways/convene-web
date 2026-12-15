@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
 import { fetchMeeting, joinMeeting } from '../api/meeting.js'
 import { useAuth } from '../auth/AuthContext.js'
 import CardField from '../components/CardField/CardField.jsx'
-import { leaveTo } from '../utils/leaveTo.js'
 import './MeetStatus.css'
+
+// The video screen is large, so it is only loaded by people who join a call.
+const MeetRoom = lazy(() => import('../components/MeetRoom/MeetRoom.jsx'))
 
 // How often to ask again while the room has not opened yet, in milliseconds.
 const RECHECK = 30_000
@@ -28,6 +30,7 @@ export default function MeetStatus({ room }) {
   const [meeting, setMeeting] = useState({ status: 'loading' })
   const [email, setEmail] = useState('')
   const [joining, setJoining] = useState(false)
+  const [authToken, setAuthToken] = useState('')
   const [error, setError] = useState('')
 
   // Someone logged in is let in as themselves; anyone else proves it with the booking's email,
@@ -37,12 +40,18 @@ export default function MeetStatus({ room }) {
     setError('')
     setJoining(true)
     try {
-      leaveTo(await joinMeeting(room, { token, email }))
+      setAuthToken(await joinMeeting(room, { token, email }))
     } catch (failure) {
       setError(failure.message)
       setJoining(false)
     }
   }
+
+  // Leaving the call returns to this page, ready to join again.
+  const left = useCallback(() => {
+    setAuthToken('')
+    setJoining(false)
+  }, [])
 
   useEffect(() => {
     let current = true
@@ -61,6 +70,14 @@ export default function MeetStatus({ room }) {
       clearTimeout(timer)
     }
   }, [room])
+
+  if (authToken) {
+    return (
+      <Suspense fallback={<p className="meet-note">Opening your video meeting…</p>}>
+        <MeetRoom authToken={authToken} onLeave={left} />
+      </Suspense>
+    )
+  }
 
   return (
     <section className="meet-status" aria-labelledby="meet-title">

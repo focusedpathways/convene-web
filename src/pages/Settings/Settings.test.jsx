@@ -27,6 +27,7 @@ async function logInAs(isOwner) {
     '/api/auth/login/': { token: 'abc', must_change_password: false, is_owner: isOwner },
     '/api/appointments/': { time_zone: 'America/New_York', is_owner: isOwner, appointments: [] },
     '/api/settings/': (body) => (body ? { ...rules, ...body } : rules),
+    '/api/video-minutes/': { limit: 10000, used: 1240, planned: 300, remaining: 8460 },
   })
   render(
     <MemoryRouter initialEntries={['/login']}>
@@ -156,4 +157,11 @@ test('the change-password page has Back, to settings for the owner', async () =>
   await screen.findByRole('heading', { name: 'Choose your password' })
   expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/settings')
   expect(screen.getByRole('button', { name: 'Save password' })).toBeInTheDocument()
+})
+
+test('the owner sees the video minutes used and left on the settings menu', async () => {
+  await logInAs(true)
+  fireEvent.click(screen.getByRole('link', { name: /Settings/ }))
+  expect(await screen.findByText(/1,240 used · 8,460 left/)).toBeInTheDocument()
+  expect(screen.queryByText(/running low/i)).not.toBeInTheDocument()
 })

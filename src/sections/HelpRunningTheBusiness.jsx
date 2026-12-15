@@ -31,7 +31,9 @@ export default function HelpRunningTheBusiness() {
         </Link>{' '}
         as the owner, a small settings button sits on your photo. It opens a short menu, one row for
         each area; every screen has <em>Back</em> on the left and <em>Save changes</em> on the
-        right.
+        right. Under the menu, <em>Video minutes</em> shows how many video minutes you have used and
+        how many are left in any 30 days. Each person in a meeting counts, so a 30-minute visit uses
+        60. When the minutes run out, new bookings are made without a video link.
       </p>
       <dl className="help-features">
         {areas.map(([name, description]) => (

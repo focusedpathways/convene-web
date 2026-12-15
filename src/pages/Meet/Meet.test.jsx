@@ -4,9 +4,11 @@ import { afterEach, expect, test, vi } from 'vitest'
 import App from '../../App.jsx'
 import AuthProvider from '../../auth/AuthProvider.jsx'
 import { routeFetch } from '../../test/api.js'
-import { leaveTo } from '../../utils/leaveTo.js'
 
-vi.mock('../../utils/leaveTo.js', () => ({ leaveTo: vi.fn() }))
+// The video screen is Cloudflare's; here it only has to be given the personal token.
+vi.mock('../../components/MeetRoom/MeetRoom.jsx', () => ({
+  default: ({ authToken }) => <p>In the call with {authToken}</p>,
+}))
 
 const meeting = {
   service: 'Discovery call',
@@ -41,15 +43,13 @@ test('before the room opens it says when, and has no way in', async () => {
   )
 })
 
-test('while it is open, the booking email lets you into the Daily room', async () => {
+test('while it is open, the booking email lets you into the video call', async () => {
   const fetch = open({ ...meeting, state: 'open' })
   fetch.mockImplementation(async (url, options) => ({
     ok: true,
     status: 200,
     json: async () =>
-      url.endsWith('/join/')
-        ? { join_url: 'https://x.daily.co/c-abc?t=tok' }
-        : { ...meeting, state: 'open' },
+      url.endsWith('/join/') ? { auth_token: 'tok' } : { ...meeting, state: 'open' },
     options,
   }))
   const join = await screen.findByRole('button', { name: 'Join video meeting' })
@@ -58,7 +58,7 @@ test('while it is open, the booking email lets you into the Daily room', async (
     target: { value: 'taylor@example.com' },
   })
   fireEvent.click(join)
-  await waitFor(() => expect(leaveTo).toHaveBeenCalledWith('https://x.daily.co/c-abc?t=tok'))
+  expect(await screen.findByText('In the call with tok')).toBeInTheDocument()
   const call = fetch.mock.calls.find(([url]) => url.endsWith('/join/'))
   expect(JSON.parse(call[1].body)).toEqual({ email: 'taylor@example.com' })
 })

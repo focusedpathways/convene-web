@@ -208,7 +208,7 @@ test('the calendar file puts the video link in the location', async () => {
       body: {
         id: 7,
         starts_at: '2026-12-16T14:00:00Z',
-        video_url: 'https://x.daily.co/c-abc',
+        video_url: 'https://example.com/meet/c-abc',
       },
       status: 201,
     },
@@ -217,9 +217,9 @@ test('the calendar file puts the video link in the location', async () => {
   click('Confirm booking')
   const calendar = await screen.findByRole('link', { name: 'Add to calendar' })
   const ics = decodeURIComponent(calendar.getAttribute('href').split(',')[1])
-  expect(ics).toContain('LOCATION:https://x.daily.co/c-abc')
-  expect(ics).toContain('URL:https://x.daily.co/c-abc')
-  expect(ics).toContain('Join the video meeting: https://x.daily.co/c-abc')
+  expect(ics).toContain('LOCATION:https://example.com/meet/c-abc')
+  expect(ics).toContain('URL:https://example.com/meet/c-abc')
+  expect(ics).toContain('Join the video meeting: https://example.com/meet/c-abc')
 })
 
 test('a time that was just taken shows the message, and the times are loaded again', async () => {

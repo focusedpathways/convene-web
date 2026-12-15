@@ -1,0 +1,16 @@
+@reference "../../index.css";
+
+/* Covers the window: the call needs more room than the card. */
+.meet-room {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black;
+}
+
+.meet-room > * {
+  @apply h-full w-full;
+}
+
+.meet-room-note {
+  @apply text-ivory text-center;
+  width: auto;
+  height: auto;
+}

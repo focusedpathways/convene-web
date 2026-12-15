@@ -18,7 +18,7 @@ export async function fetchMeeting(room) {
 
 // Asks for the way into an open room. A logged-in person is let in as themselves (pass their
 // `token`); anyone else gives the email address the visit was booked with. Resolves to the
-// address to open, or rejects with a message to show.
+// personal token the video screen joins with, or rejects with a message to show.
 export async function joinMeeting(room, { token, email }) {
   const response = await fetch(`/api/meetings/${encodeURIComponent(room)}/join/`, {
     method: 'POST',
@@ -32,5 +32,5 @@ export async function joinMeeting(room, { token, email }) {
   if (!response?.ok) {
     throw new Error(data?.detail ?? 'We could not open the room. Please try again.')
   }
-  return data.join_url
+  return data.auth_token
 }

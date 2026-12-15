@@ -160,7 +160,7 @@ test('an upcoming appointment shows its video link, and an earlier one does not'
       starts_at: at(-3 * day),
       ends_at: at(-3 * day + 1800000),
       status: 'booked',
-      video_url: 'https://x.daily.co/old',
+      video_url: 'https://example.com/meet/old',
     },
     {
       id: 2,

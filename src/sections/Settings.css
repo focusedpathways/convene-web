@@ -48,13 +48,13 @@
   @apply flex list-none flex-col;
   margin: 0 7cqw;
   padding: 0;
-  gap: 1.6cqw;
+  gap: 1.1cqw;
 }
 
 .settings-menu-link {
   @apply bg-mist/30 hover:bg-mist/50 focus-visible:outline-navy flex items-center rounded-xl outline-offset-2;
   gap: 3cqw;
-  padding: 1.5cqw 4cqw;
+  padding: 1.2cqw 4cqw;
 }
 
 .settings-menu-text {
@@ -75,6 +75,22 @@
   @apply text-navy;
   font-size: clamp(1.2rem, 6cqw, 1.8rem);
   line-height: 1;
+}
+
+/* Video minutes: a quiet summary under the menu rows. */
+.settings-minutes {
+  @apply text-slate-brand flex flex-col text-center;
+  margin: 1.5cqw 7cqw 0;
+  gap: 0.4cqw;
+  font-size: clamp(0.75rem, 3.2cqw, 1rem);
+}
+
+.settings-minutes-title {
+  @apply text-navy font-semibold;
+}
+
+.settings-minutes-warning {
+  @apply text-navy font-semibold;
 }
 
 /* Contact details: pairs share a line so the form stays short. */
