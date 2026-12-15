@@ -34,6 +34,8 @@ jobs:
         env:
           # A project site is served from /<repo>/.
           VITE_BASE: /${{ github.event.repository.name }}/
+          # The site's full address, for the link-preview picture (see vite.config.js).
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           # Where the server is. Set under Settings > Secrets and variables > Actions > Variables.
           VITE_API_URL: ${{ vars.API_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
