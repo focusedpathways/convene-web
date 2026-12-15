@@ -1,4 +1,4 @@
-import { authHeader, send } from './http.js'
+import { authHeader, send, serverUrl } from './http.js'
 import { profile as standard } from '../data/profile.js'
 
 // The person on the landing card. Anyone can read it; only the owner can change it.
@@ -19,7 +19,7 @@ export function fromServer(data) {
       number: phone.number,
       icon: index === 0 ? 'phone' : 'building',
     })),
-    photo: data.photo || standard.photo,
+    photo: serverUrl(data.photo) || standard.photo,
     hasPhoto: Boolean(data.photo),
   }
 }

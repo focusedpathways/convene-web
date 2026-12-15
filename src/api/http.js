@@ -6,6 +6,11 @@ import axios from 'axios'
 // when the same address serves both (development and the live site).
 export const http = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? '' })
 
+// Turns an address the server gave (such as a picture at /api/media/...) into one the browser can
+// load: when the site is hosted apart from the server, the server's address goes in front.
+export const serverUrl = (path) =>
+  path && path.startsWith('/') ? `${http.defaults.baseURL ?? ''}${path}` : path
+
 // What every call needs to say who is asking.
 export const authHeader = (token) => (token ? { Authorization: `Token ${token}` } : {})
 

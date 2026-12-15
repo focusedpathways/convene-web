@@ -1,12 +1,12 @@
-import { authHeader, send } from './http.js'
+import { authHeader, send, serverUrl } from './http.js'
 
 // The business's look: names, logo and banner photo. Anyone can read it; only the owner
 // can change it. Pictures are uploaded on their own.
 export function fromServer(data) {
   return {
     name: data.name,
-    logo: data.logo,
-    hero: data.hero,
+    logo: serverUrl(data.logo),
+    hero: serverUrl(data.hero),
   }
 }
 
