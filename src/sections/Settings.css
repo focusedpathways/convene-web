@@ -107,6 +107,22 @@
   accent-color: var(--color-navy);
 }
 
+.settings-delete {
+  @apply text-slate-brand cursor-pointer underline;
+  font-size: clamp(0.72rem, 3.2cqw, 1rem);
+}
+
+.settings-delete-confirm {
+  @apply text-slate-brand;
+  font-size: clamp(0.72rem, 3.2cqw, 1rem);
+}
+
+.settings-delete-actions {
+  @apply flex;
+  gap: 6cqw;
+  margin-top: 1.5cqw;
+}
+
 /* Contact details: pairs share a line so the form stays short. */
 .settings-pair {
   @apply grid grid-cols-2;

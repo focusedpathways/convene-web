@@ -1,3 +1,5 @@
+import { authHeader, send } from './http.js'
+
 // The owner's policies (no-show grace, cancel and reschedule cut-off).
 // Resolves to { noShowAfterMinutes, changeCutoffHours }; rejects with a message.
 const fromServer = (data) => ({
@@ -6,12 +8,13 @@ const fromServer = (data) => ({
 })
 
 async function call(token, method, body) {
-  const response = await fetch('/api/settings/', {
+  const response = await send({
+    url: '/api/settings/',
     method,
-    headers: { Authorization: `Token ${token}`, 'Content-Type': 'application/json' },
-    body: body && JSON.stringify(body),
-  }).catch(() => null)
-  const data = await response?.json().catch(() => null)
+    headers: authHeader(token),
+    data: body,
+  })
+  const data = response?.data
   if (!response?.ok) {
     const first = data && Object.values(data).flat()[0]
     throw new Error(

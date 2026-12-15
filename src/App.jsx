@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
+import Account from './pages/Account/Account.jsx'
 import Appointments from './pages/Appointments/Appointments.jsx'
 import ChangePassword from './pages/ChangePassword/ChangePassword.jsx'
 import Help from './pages/Help/Help.jsx'
@@ -27,6 +28,7 @@ export default function App() {
       <Route path="meet/:room" element={<Meet />} />
       <Route path="login" element={<Login />} />
       <Route path="signup" element={<Signup />} />
+      <Route path="account" element={<Account />} />
       <Route path="password" element={<ChangePassword />} />
       <Route path="appointments" element={<Appointments />} />
       <Route path="settings" element={<Settings />} />

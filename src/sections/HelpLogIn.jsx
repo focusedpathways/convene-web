@@ -20,13 +20,15 @@ export default function HelpLogIn() {
         Each appointment shows just its date and time. Choose one to see everything about it, with a
         button to join the video meeting and one to add it to your calendar; choose <em>Back</em> to
         return. When one ends, it drops off and the next takes its place. Earlier appointments are
-        not listed. <em>Sign out</em> is at the bottom of the card.
+        not listed. At the bottom of the card, <em>Your account</em> lets you change your name,
+        email and phone (your email address is also how you log in) and your password, and{' '}
+        <em>Sign out</em> ends your session.
       </p>
       <p>
         Inside an appointment you see what you filled in to book it, and how long is left until it
         starts. You can reschedule or cancel it until the cut-off the business sets (24 hours before
         the start, unless it chose otherwise). A payment stays with the visit when you reschedule; a
-        cancelled paid visit is not refunded.
+        cancelled paid visit is not refunded. A cancelled visit leaves your list.
       </p>
       <p>
         Forgotten your password? Choose <em>Forgot your password?</em> on the log in page. Enter

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { centsToDollars, fetchServices, saveService } from '../api/services.js'
+import { centsToDollars, deleteService, fetchServices, saveService } from '../api/services.js'
 import { useAuth } from '../auth/AuthContext.js'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import CardField from '../components/CardField/CardField.jsx'
@@ -21,6 +21,7 @@ export default function SettingsService() {
   const [values, setValues] = useState(adding ? BLANK : undefined)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [confirming, setConfirming] = useState(false)
 
   useEffect(() => {
     if (!token || !isOwner || adding) return
@@ -58,6 +59,20 @@ export default function SettingsService() {
       navigate('/settings/services')
     } catch (failure) {
       setError(failure.message)
+      setSaving(false)
+    }
+  }
+
+  // Only a service nobody has booked can go; the server refuses the rest and says why.
+  async function handleDelete() {
+    setError('')
+    setSaving(true)
+    try {
+      await deleteService(token, Number(id))
+      navigate('/settings/services')
+    } catch (failure) {
+      setError(failure.message)
+      setConfirming(false)
       setSaving(false)
     }
   }
@@ -123,6 +138,28 @@ export default function SettingsService() {
               />
               Clients can book this
             </label>
+            {!adding && !confirming && (
+              <button type="button" className="settings-delete" onClick={() => setConfirming(true)}>
+                Delete this service
+              </button>
+            )}
+            {!adding && confirming && (
+              <div className="settings-delete-confirm">
+                <p>Delete it for good? A service with visits on record can only be switched off.</p>
+                <div className="settings-delete-actions">
+                  <button type="button" className="settings-delete" onClick={handleDelete}>
+                    Yes, delete
+                  </button>
+                  <button
+                    type="button"
+                    className="settings-delete"
+                    onClick={() => setConfirming(false)}
+                  >
+                    Keep it
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
         {!values && !error && <p className="settings-note">Loading…</p>}

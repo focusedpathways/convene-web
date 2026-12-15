@@ -5,7 +5,7 @@ import App from './App.jsx'
 import AuthProvider from './auth/AuthProvider.jsx'
 import BrandProvider from './brand/BrandProvider.jsx'
 import ProfileProvider from './profile/ProfileProvider.jsx'
-import { routeFetch } from './test/api.js'
+import { answerAll, routeFetch } from './test/api.js'
 import { cardRoutes } from './test/card.js'
 
 // Most tests need only the app and the login state.
@@ -108,8 +108,8 @@ test('the saved contact includes the photo, card link and profile link', async (
   const server = routeFetch(cardRoutes)
   server.mockImplementation(async (url) =>
     url.startsWith('/api/media/')
-      ? { ok: true, blob: async () => new Blob(['photo'], { type: 'image/jpeg' }) }
-      : { ok: true, status: 200, json: async () => cardRoutes[url] },
+      ? { status: 200, body: new Blob(['photo'], { type: 'image/jpeg' }) }
+      : { status: 200, body: cardRoutes[url] },
   )
   renderCard('/')
   const save = await screen.findByRole('link', { name: 'Save to contacts' })
@@ -141,11 +141,7 @@ test('unknown paths show the 404 page', () => {
 
 const fill = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
 
-const mockApi = (body, ok = true, status = 200) => {
-  const fetch = vi.fn().mockResolvedValue({ ok, status, json: async () => body })
-  vi.stubGlobal('fetch', fetch)
-  return fetch
-}
+const mockApi = (body, ok = true, status = 200) => answerAll(body, ok ? status : status || 500)
 
 test('login sends the credentials and goes to the appointments page', async () => {
   const fetch = routeFetch({

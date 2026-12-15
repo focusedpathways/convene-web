@@ -100,3 +100,25 @@ test('adding a service with no price makes it free', async () => {
   )
   expect(JSON.parse(call[1].body)).toMatchObject({ title: 'Intro', minutes: 60, price_cents: null })
 })
+
+test('an unused service can be deleted after a second, confirming click', async () => {
+  const fetch = await openServices()
+  fireEvent.click(await screen.findByRole('link', { name: /Coaching/ }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Delete this service' }))
+  expect(fetch.mock.calls.some(([, o]) => o?.method === 'DELETE')).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: 'Yes, delete' }))
+  await waitFor(() =>
+    expect(
+      fetch.mock.calls.some(
+        ([url, o]) => url === '/api/settings/services/2/' && o.method === 'DELETE',
+      ),
+    ).toBe(true),
+  )
+})
+
+test('adding a service has no delete button', async () => {
+  await openServices()
+  fireEvent.click(await screen.findByRole('link', { name: 'Add a service' }))
+  await screen.findByLabelText('Name')
+  expect(screen.queryByRole('button', { name: 'Delete this service' })).not.toBeInTheDocument()
+})

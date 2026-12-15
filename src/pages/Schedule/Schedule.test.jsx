@@ -63,7 +63,7 @@ const serve = (extra = {}) =>
   routeFetch({
     '/api/services/': services,
     '/api/availability/': availability,
-    '/api/bookings/': { body: { id: 7, starts_at: '2026-12-16T14:00:00Z' }, status: 201 },
+    '/api/appointments/': { body: { id: 7, starts_at: '2026-12-16T14:00:00Z' }, status: 201 },
     ...extra,
   })
 
@@ -182,7 +182,7 @@ test('confirming a free session sends the booking with the bot check proof', asy
   click('Confirm booking')
 
   expect(await screen.findByText('You are booked')).toBeInTheDocument()
-  const call = fetch.mock.calls.find(([url]) => url === '/api/bookings/')
+  const call = fetch.mock.calls.find(([url]) => url === '/api/appointments/')
   expect(JSON.parse(call[1].body)).toMatchObject({
     first_name: 'Taylor',
     last_name: 'Reed',
@@ -204,7 +204,7 @@ test('confirming a free session sends the booking with the bot check proof', asy
 
 test('the calendar file puts the video link in the location', async () => {
   serve({
-    '/api/bookings/': {
+    '/api/appointments/': {
       body: {
         id: 7,
         starts_at: '2026-12-16T14:00:00Z',
@@ -224,7 +224,7 @@ test('the calendar file puts the video link in the location', async () => {
 
 test('a time that was just taken shows the message, and the times are loaded again', async () => {
   const fetch = serve({
-    '/api/bookings/': {
+    '/api/appointments/': {
       body: { detail: 'That time was just taken. Please choose another.' },
       status: 409,
     },
@@ -257,8 +257,8 @@ test('a priced session is held, then paid for on its own step, then booked', asy
   vi.stubEnv('VITE_STRIPE_PUBLISHABLE_KEY', 'pk_test_x')
   pay.mockResolvedValue({ paymentIntent: { status: 'succeeded' } })
   const fetch = serve({
-    '/api/bookings/': held,
-    '/api/bookings/9/confirm/': { id: 9, starts_at: '2026-12-16T14:00:00Z' },
+    '/api/appointments/': held,
+    '/api/appointments/9/payment/': { id: 9, starts_at: '2026-12-16T14:00:00Z' },
   })
   await walkToReview(/Resilience coaching/)
   expect(screen.getByText('$150')).toBeInTheDocument()
@@ -268,12 +268,12 @@ test('a priced session is held, then paid for on its own step, then booked', asy
   expect(screen.getByLabelText('Card number')).toBeInTheDocument()
   expect(screen.getByText(/Payments are non-refundable/)).toBeInTheDocument()
   // Nothing is booked for good yet; the server only holds the time.
-  expect(fetch.mock.calls.some(([url]) => url === '/api/bookings/9/confirm/')).toBe(false)
+  expect(fetch.mock.calls.some(([url]) => url === '/api/appointments/9/payment/')).toBe(false)
 
   click('Pay $150')
   expect(await screen.findByText('You are booked')).toBeInTheDocument()
   expect(pay).toHaveBeenCalledWith(expect.objectContaining({ redirect: 'if_required' }))
-  expect(fetch.mock.calls.some(([url]) => url === '/api/bookings/9/confirm/')).toBe(true)
+  expect(fetch.mock.calls.some(([url]) => url === '/api/appointments/9/payment/')).toBe(true)
   expect(screen.getByText(/Payment received/)).toBeInTheDocument()
   vi.unstubAllEnvs()
 })
@@ -281,7 +281,7 @@ test('a priced session is held, then paid for on its own step, then booked', asy
 test('a declined card shows the reason and can be tried again', async () => {
   vi.stubEnv('VITE_STRIPE_PUBLISHABLE_KEY', 'pk_test_x')
   pay.mockResolvedValue({ error: { message: 'Your card was declined.' } })
-  const fetch = serve({ '/api/bookings/': held })
+  const fetch = serve({ '/api/appointments/': held })
   await walkToReview(/Resilience coaching/)
   click('Continue to payment')
   await screen.findByRole('region', { name: 'Payment' })
@@ -289,7 +289,7 @@ test('a declined card shows the reason and can be tried again', async () => {
   click('Pay $150')
   expect(await screen.findByRole('alert')).toHaveTextContent('Your card was declined.')
   await waitFor(() => expect(screen.getByRole('button', { name: 'Pay $150' })).toBeEnabled())
-  expect(fetch.mock.calls.some(([url]) => url === '/api/bookings/9/confirm/')).toBe(false)
+  expect(fetch.mock.calls.some(([url]) => url === '/api/appointments/9/payment/')).toBe(false)
   vi.unstubAllEnvs()
 })
 
@@ -297,8 +297,8 @@ test('paying too late keeps the payment and offers only Done', async () => {
   vi.stubEnv('VITE_STRIPE_PUBLISHABLE_KEY', 'pk_test_x')
   pay.mockResolvedValue({ paymentIntent: { status: 'succeeded' } })
   serve({
-    '/api/bookings/': held,
-    '/api/bookings/9/confirm/': {
+    '/api/appointments/': held,
+    '/api/appointments/9/payment/': {
       body: { code: 'time_lost', detail: 'Your payment is safe: we will email you a new time.' },
       status: 409,
     },
@@ -317,7 +317,7 @@ test('paying too late keeps the payment and offers only Done', async () => {
 
 test('without a Stripe key the payment step says it is not set up', async () => {
   vi.stubEnv('VITE_STRIPE_PUBLISHABLE_KEY', '')
-  serve({ '/api/bookings/': held })
+  serve({ '/api/appointments/': held })
   await walkToReview(/Resilience coaching/)
   click('Continue to payment')
   expect(await screen.findByRole('alert')).toHaveTextContent('not set up')

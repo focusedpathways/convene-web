@@ -7,7 +7,7 @@ const areas = [
   ],
   [
     'Services',
-    'What clients can pick when they book: a name, a short description, a length (15 to 120 minutes) and a price, or leave the price empty for a free visit. Untick Clients can book this to hide a service; it is never deleted, so past visits keep their record. One service must stay on.',
+    'What clients can pick when they book: a name, a short description, a length (15 to 120 minutes) and a price, or leave the price empty for a free visit. Untick Clients can book this to hide a service. A service nobody has booked can be deleted (Delete this service, then Yes, delete); one with visits on record can only be hidden, so past visits keep their record. One service must stay on.',
   ],
   [
     'Policies',
@@ -21,7 +21,10 @@ const areas = [
     'Branding',
     'Your business name, logo and banner photo. The name is always shown in capitals beside your logo. Pictures can be JPEG, PNG or WebP, up to 5 MB.',
   ],
-  ['Change password', 'Choose a new password for your account.'],
+  [
+    'Your account',
+    'Your own name, email and phone, and a link to change your password. Your email address is also how you log in.',
+  ],
 ]
 
 export default function HelpRunningTheBusiness() {

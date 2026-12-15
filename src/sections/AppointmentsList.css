@@ -35,6 +35,11 @@
   padding: 5cqw 4.7cqw 4cqw;
 }
 
+.appointments-account {
+  @apply flex flex-col items-start;
+  gap: 1.5cqw;
+}
+
 .appointments-queue {
   @apply text-slate-brand text-center;
   font-size: clamp(0.72rem, 3.2cqw, 1rem);

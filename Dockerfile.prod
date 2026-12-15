@@ -1,0 +1,21 @@
+# Production web image. The React app is built once, then Nginx serves it, passes /api to Django
+# and ends HTTPS. Built from the project root (see compose.prod.yaml) so it can reach both
+# frontend/ and nginx/. The development setup does not use this file (it uses Dockerfile).
+FROM node:26-alpine AS build
+
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend/ .
+# The two public keys are baked into the page at build time. They are meant to be public.
+ARG VITE_TURNSTILE_SITE_KEY=
+ARG VITE_STRIPE_PUBLISHABLE_KEY=
+ENV VITE_TURNSTILE_SITE_KEY=$VITE_TURNSTILE_SITE_KEY \
+    VITE_STRIPE_PUBLISHABLE_KEY=$VITE_STRIPE_PUBLISHABLE_KEY
+RUN npm run build
+
+FROM nginx:1.29-alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+# The official image fills ${DOMAIN} in this template when it starts.
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template

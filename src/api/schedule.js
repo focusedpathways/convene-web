@@ -1,9 +1,11 @@
+import { send } from './http.js'
+
 // What can be booked: the services on offer and the open times. Both are public.
 
 async function getJson(path) {
-  const response = await fetch(path).catch(() => null)
+  const response = await send({ url: path })
   if (!response?.ok) throw new Error('We could not load the available times. Please try again.')
-  return response.json()
+  return response.data
 }
 
 // [{ id, title, description, minutes, price }], with price in dollars (left out if free).

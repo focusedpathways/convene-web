@@ -1,5 +1,7 @@
+import { authHeader, send } from './http.js'
+
 // The owner's services: what clients can pick when they book. Prices are cents on the server and
-// dollars in the form. A switched-off service stays in the list; nothing is ever deleted.
+// dollars in the form. A service with visits on record is switched off, not deleted.
 const fromServer = (service) => ({
   id: service.id,
   title: service.title,
@@ -10,12 +12,13 @@ const fromServer = (service) => ({
 })
 
 async function call(token, method, path, body) {
-  const response = await fetch(`/api/settings/services/${path}`, {
+  const response = await send({
+    url: `/api/settings/services/${path}`,
     method,
-    headers: { Authorization: `Token ${token}`, 'Content-Type': 'application/json' },
-    body: body && JSON.stringify(body),
-  }).catch(() => null)
-  const data = await response?.json().catch(() => null)
+    headers: authHeader(token),
+    data: body,
+  })
+  const data = response?.data
   if (!response?.ok) {
     const first = data && Object.values(data).flat()[0]
     throw new Error(
@@ -47,4 +50,10 @@ export async function saveService(token, id, values) {
   return fromServer(
     id == null ? await call(token, 'POST', '', body) : await call(token, 'PUT', `${id}/`, body),
   )
+}
+
+// Deletes a service nobody has booked. One with visits on record cannot be: the server says so,
+// and the way to retire it is to switch it off. Resolves when deleted; rejects with a message.
+export async function deleteService(token, id) {
+  await call(token, 'DELETE', `${id}/`)
 }

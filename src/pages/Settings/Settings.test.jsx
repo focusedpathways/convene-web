@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import App from '../../App.jsx'
 import AuthProvider from '../../auth/AuthProvider.jsx'
-import { routeFetch } from '../../test/api.js'
+import { currentServer, routeFetch } from '../../test/api.js'
 
 vi.mock('../../components/Turnstile/Turnstile.jsx', async () => {
   const { useEffect } = await import('react')
@@ -28,6 +28,13 @@ async function logInAs(isOwner) {
     '/api/appointments/': { time_zone: 'America/New_York', is_owner: isOwner, appointments: [] },
     '/api/settings/': (body) => (body ? { ...rules, ...body } : rules),
     '/api/video-minutes/': { limit: 10000, used: 1240, planned: 300, remaining: 8460 },
+    '/api/auth/account/': (body) => ({
+      first_name: 'Sam',
+      last_name: 'Lee',
+      email: 'a@example.com',
+      phone: '',
+      ...body,
+    }),
   })
   render(
     <MemoryRouter initialEntries={['/login']}>
@@ -106,7 +113,7 @@ test('the owner edits the contact details and saves them', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
   expect(await screen.findByRole('status')).toHaveTextContent('Saved.')
   expect(fetch).toBeDefined()
-  expect(globalThis.fetch.mock.calls.find(([, o]) => o?.method === 'PUT')[1].body).toContain(
+  expect(currentServer().mock.calls.find(([, o]) => o?.method === 'PUT')[1].body).toContain(
     '"first_name":"Rae"',
   )
 })
@@ -150,10 +157,33 @@ test('the owner closes a day, sets how far ahead, and saves the availability', a
   expect(JSON.parse(call[1].body).max_days_ahead).toBe(60)
 })
 
+test('the account page is reached from settings, saves changes, and has Back to settings', async () => {
+  const server = await logInAs(true)
+  fireEvent.click(screen.getByRole('link', { name: /^Settings/ }))
+  fireEvent.click(await screen.findByRole('link', { name: /Your account/ }))
+  await screen.findByRole('heading', { name: 'Your account' })
+  expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/settings')
+  const first = await screen.findByDisplayValue('Sam')
+  fireEvent.change(first, { target: { value: 'Samantha' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+  expect(await screen.findByText('Saved.')).toBeInTheDocument()
+  const call = server.mock.calls.find(([, o]) => o?.method === 'PATCH')
+  expect(call[0]).toBe('/api/auth/account/')
+  expect(JSON.parse(call[1].body).first_name).toBe('Samantha')
+})
+
+test('a client reaches their account from the appointments page', async () => {
+  await logInAs(false)
+  fireEvent.click(screen.getByRole('link', { name: 'Your account' }))
+  expect(await screen.findByRole('heading', { name: 'Your account' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/appointments')
+})
+
 test('the change-password page has Back, to settings for the owner', async () => {
   await logInAs(true)
   fireEvent.click(screen.getByRole('link', { name: /^Settings/ }))
-  fireEvent.click(await screen.findByRole('link', { name: /Change password/ }))
+  fireEvent.click(await screen.findByRole('link', { name: /Your account/ }))
+  fireEvent.click(await screen.findByRole('link', { name: 'Change password' }))
   await screen.findByRole('heading', { name: 'Choose your password' })
   expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/settings')
   expect(screen.getByRole('button', { name: 'Save password' })).toBeInTheDocument()

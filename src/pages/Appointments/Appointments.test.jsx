@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import App from '../../App.jsx'
 import AuthProvider from '../../auth/AuthProvider.jsx'
-import { routeFetch } from '../../test/api.js'
+import { currentServer, routeFetch } from '../../test/api.js'
 import { dateKey } from '../../utils/format.js'
 
 vi.mock('../../components/Turnstile/Turnstile.jsx', async () => {
@@ -362,7 +362,7 @@ test('opening an appointment shows the whole note, and back returns to the list'
 test('a client does not see other details, and Sign out ends the session', async () => {
   await logIn([])
   expect(screen.queryByRole('heading', { name: 'All appointments' })).not.toBeInTheDocument()
-  const fetch = globalThis.fetch
+  const fetch = currentServer()
 
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
@@ -457,7 +457,7 @@ test('a client cancels after confirming, and it leaves the queue for the next on
         },
       ],
     },
-    '/api/appointments/7/cancel/': { id: 7, status: 'cancelled' },
+    '/api/appointments/7/': { body: null, status: 204 },
   })
   renderAt('/login')
   fill('Email', 'taylor@example.com')
@@ -471,7 +471,9 @@ test('a client cancels after confirming, and it leaves the queue for the next on
   expect(await screen.findByText('Chat')).toBeInTheDocument()
   expect(screen.queryByText('Coaching')).not.toBeInTheDocument()
   expect(screen.queryByText('Cancelled')).not.toBeInTheDocument()
-  expect(fetch.mock.calls.some(([url]) => url === '/api/appointments/7/cancel/')).toBe(true)
+  expect(
+    fetch.mock.calls.some(([url, o]) => url === '/api/appointments/7/' && o.method === 'DELETE'),
+  ).toBe(true)
 })
 
 test('too close to the start, a client is told it cannot be cancelled online', async () => {
@@ -513,7 +515,7 @@ test('the owner records a finished visit, which then leaves the list', async () 
         },
       ],
     },
-    '/api/appointments/9/outcome/': { id: 9, status: 'completed' },
+    '/api/appointments/9/': { id: 9, status: 'completed' },
   })
   renderAt('/login')
   fill('Email', 'boss@example.com')
@@ -523,7 +525,9 @@ test('the owner records a finished visit, which then leaves the list', async () 
   open('Done chat')
   fireEvent.click(screen.getByRole('button', { name: 'Mark completed' }))
   expect(await screen.findByText('No upcoming appointments.')).toBeInTheDocument()
-  const call = fetch.mock.calls.find(([url]) => url === '/api/appointments/9/outcome/')
+  const call = fetch.mock.calls.find(
+    ([url, o]) => url === '/api/appointments/9/' && o.method === 'PATCH',
+  )
   expect(JSON.parse(call[1].body)).toEqual({ outcome: 'completed' })
 })
 
@@ -556,7 +560,7 @@ test('a client reschedules: pick a day and a time with room, confirm, and the li
         ],
       },
     },
-    '/api/appointments/5/reschedule/': { id: 5, status: 'booked' },
+    '/api/appointments/5/': { id: 5, status: 'booked' },
   })
   renderAt('/login')
   fill('Email', 'taylor@example.com')
@@ -583,7 +587,9 @@ test('a client reschedules: pick a day and a time with room, confirm, and the li
   fireEvent.click(screen.getByRole('button', { name: 'Confirm new time' }))
 
   await screen.findByRole('heading', { name: 'Your appointments' })
-  const call = fetch.mock.calls.find(([url]) => url === '/api/appointments/5/reschedule/')
+  const call = fetch.mock.calls.find(
+    ([url, o]) => url === '/api/appointments/5/' && o.method === 'PATCH',
+  )
   expect(JSON.parse(call[1].body)).toEqual({ date: dateKey(openDay), time: '09:00' })
   expect(fetch.mock.calls.filter(([url]) => url === '/api/appointments/').length).toBe(2)
 })
@@ -606,7 +612,7 @@ test('navigation is the same on every screen: Back on the left, the main action 
   await screen.findByText('Chat')
   const nav = () => screen.getByRole('navigation', { name: 'Actions' })
   const labels = () => [...nav().children].map((el) => el.textContent)
-  expect(labels()).toEqual(['Sign out', 'Schedule a visit'])
+  expect(labels()).toEqual(['Your accountSign out', 'Schedule a visit'])
   open('Chat')
   expect(labels()).toEqual(['Back', 'Join video meeting'])
   fireEvent.click(screen.getByRole('button', { name: 'Reschedule' }))
@@ -653,7 +659,7 @@ test('the owner can confirm or correct an automatic no-show', async () => {
         },
       ],
     },
-    '/api/appointments/3/outcome/': { id: 3, status: 'attended' },
+    '/api/appointments/3/': { id: 3, status: 'attended' },
   })
   renderAt('/login')
   fill('Email', 'boss@example.com')
@@ -665,6 +671,8 @@ test('the owner can confirm or correct an automatic no-show', async () => {
   expect(screen.queryByRole('button', { name: 'Mark no-show' })).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Mark attended' }))
   expect(await screen.findByText('No upcoming appointments.')).toBeInTheDocument()
-  const call = fetch.mock.calls.find(([url]) => url === '/api/appointments/3/outcome/')
+  const call = fetch.mock.calls.find(
+    ([url, o]) => url === '/api/appointments/3/' && o.method === 'PATCH',
+  )
   expect(JSON.parse(call[1].body)).toEqual({ outcome: 'attended' })
 })

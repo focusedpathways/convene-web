@@ -179,9 +179,14 @@ export default function AppointmentsList() {
             Back
           </ActionLink>
         ) : (
-          <ActionLink variant="text" onClick={handleSignOut}>
-            Sign out
-          </ActionLink>
+          <div className="appointments-account">
+            <ActionLink variant="text" to="/account">
+              Your account
+            </ActionLink>
+            <ActionLink variant="text" onClick={handleSignOut}>
+              Sign out
+            </ActionLink>
+          </div>
         )}
         {open?.can_close ? (
           <ActionLink onClick={() => settle(primaryOutcome(open))}>

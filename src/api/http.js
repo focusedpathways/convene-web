@@ -1,0 +1,26 @@
+import axios from 'axios'
+
+// The one axios instance every call to the server goes through. Tests swap its adapter to stand
+// in for the server (see src/test/api.js).
+export const http = axios.create()
+
+// What every call needs to say who is asking.
+export const authHeader = (token) => (token ? { Authorization: `Token ${token}` } : {})
+
+// Sends a request and resolves to { ok, status, data } for ANY answer the server gives, including
+// errors (400, 404, ...): the callers read the status and the server's own message. `data` is the
+// parsed JSON, or null when the answer has none (such as a 204). Resolves to null when there was
+// no answer at all (no connection), so callers can tell "no answer" from "an error answer".
+export async function send(config) {
+  try {
+    const reply = await http.request({ validateStatus: () => true, ...config })
+    const json = reply.data !== null && typeof reply.data === 'object'
+    return {
+      ok: reply.status >= 200 && reply.status < 300,
+      status: reply.status,
+      data: json ? reply.data : null,
+    }
+  } catch {
+    return null
+  }
+}

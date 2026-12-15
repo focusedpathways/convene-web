@@ -1,11 +1,8 @@
-async function postAuth(path, body) {
-  const response = await fetch(`/api/auth/${path}/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  }).catch(() => null)
+import { authHeader, send } from './http.js'
 
-  const data = await response?.json().catch(() => null)
+async function postAuth(path, body) {
+  const response = await send({ url: `/api/auth/${path}/`, method: 'POST', data: body })
+  const data = response?.data
   if (response?.ok && data?.token) return data
 
   // Django REST Framework reports validation errors as { field: [messages] }.
@@ -43,16 +40,15 @@ export async function signup(details) {
 
 // Asks for a reset link by email. It answers the same whether or not the email has an account.
 export async function requestPasswordReset({ email, turnstileToken }) {
-  const response = await fetch('/api/auth/reset/', {
+  const response = await send({
+    url: '/api/auth/reset/',
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, turnstile_token: turnstileToken }),
-  }).catch(() => null)
+    data: { email, turnstile_token: turnstileToken },
+  })
   if (response?.status === 204) return
 
-  const data = await response?.json().catch(() => null)
   throw new Error(
-    data?.turnstile_token?.[0] ??
+    response?.data?.turnstile_token?.[0] ??
       (response?.status === 429
         ? 'Too many tries. Please wait a while and try again.'
         : 'Something went wrong. Please try again.'),
@@ -61,14 +57,14 @@ export async function requestPasswordReset({ email, turnstileToken }) {
 
 // Sets the new password from the link in the email.
 export async function confirmPasswordReset({ uid, token, newPassword }) {
-  const response = await fetch('/api/auth/reset/confirm/', {
+  const response = await send({
+    url: '/api/auth/reset/confirm/',
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ uid, token, new_password: newPassword }),
-  }).catch(() => null)
+    data: { uid, token, new_password: newPassword },
+  })
   if (response?.status === 204) return
 
-  const data = await response?.json().catch(() => null)
+  const data = response?.data
   throw new Error(
     data?.detail ?? data?.new_password?.join('\n') ?? 'Something went wrong. Please try again.',
   )
@@ -76,14 +72,15 @@ export async function confirmPasswordReset({ uid, token, newPassword }) {
 
 // Rejects with a message to show the person.
 export async function changePassword(token, { currentPassword, newPassword }) {
-  const response = await fetch('/api/auth/password/', {
+  const response = await send({
+    url: '/api/auth/password/',
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Token ${token}` },
-    body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
-  }).catch(() => null)
+    headers: authHeader(token),
+    data: { current_password: currentPassword, new_password: newPassword },
+  })
   if (response?.ok) return
 
-  const data = await response?.json().catch(() => null)
+  const data = response?.data
   throw new Error(
     response?.status === 400 && data
       ? Object.values(data).flat().join('\n')
@@ -94,8 +91,37 @@ export async function changePassword(token, { currentPassword, newPassword }) {
 // Ends the session on the server. The person is signed out here whatever the answer, so a
 // failure (such as no connection) is ignored.
 export async function logout(token) {
-  await fetch('/api/auth/logout/', {
-    method: 'POST',
-    headers: { Authorization: `Token ${token}` },
-  }).catch(() => null)
+  await send({ url: '/api/auth/logout/', method: 'POST', headers: authHeader(token) })
 }
+
+// The signed-in person's own details: { firstName, lastName, email, phone }.
+const accountFromServer = (data) => ({
+  firstName: data.first_name,
+  lastName: data.last_name,
+  email: data.email,
+  phone: data.phone,
+})
+
+async function accountCall(token, method, body) {
+  const response = await send({
+    url: '/api/auth/account/',
+    method,
+    headers: authHeader(token),
+    data: body,
+  })
+  if (response?.ok) return accountFromServer(response.data)
+  const first = response?.data && Object.values(response.data).flat()[0]
+  throw new Error(
+    typeof first === 'string' ? first : 'We could not reach your account. Please try again.',
+  )
+}
+
+export const fetchAccount = (token) => accountCall(token, 'GET')
+
+export const saveAccount = (token, { firstName, lastName, email, phone }) =>
+  accountCall(token, 'PATCH', {
+    first_name: firstName,
+    last_name: lastName,
+    email,
+    phone,
+  })

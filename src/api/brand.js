@@ -1,3 +1,5 @@
+import { authHeader, send } from './http.js'
+
 // The business's look: names, logo and banner photo. Anyone can read it; only the owner
 // can change it. Pictures are uploaded on their own.
 export function fromServer(data) {
@@ -9,14 +11,13 @@ export function fromServer(data) {
 }
 
 async function call(path, { token, method = 'GET', body, form } = {}) {
-  const headers = token ? { Authorization: `Token ${token}` } : {}
-  if (body) headers['Content-Type'] = 'application/json'
-  const response = await fetch(path, {
+  const response = await send({
+    url: path,
     method,
-    headers,
-    body: form ?? (body && JSON.stringify(body)),
-  }).catch(() => null)
-  const data = await response?.json().catch(() => null)
+    headers: authHeader(token),
+    data: form ?? body,
+  })
+  const data = response?.data
   if (!response?.ok) {
     const first =
       data &&

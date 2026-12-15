@@ -20,7 +20,7 @@ const AREAS = [
   { to: '/settings/policies', title: 'Policies', hint: 'Cancelling and no-shows' },
   { to: '/settings/contact', title: 'Contact details', hint: 'Name, photo, phones and email' },
   { to: '/settings/brand', title: 'Branding', hint: 'Business name, logo and photo' },
-  { to: '/password', title: 'Change password', hint: 'Your sign-in' },
+  { to: '/account', title: 'Your account', hint: 'Name, email and password' },
 ]
 
 // The owner's settings, one row per area. Only the owner has any; Back returns to appointments.

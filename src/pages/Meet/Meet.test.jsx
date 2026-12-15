@@ -45,12 +45,9 @@ test('before the room opens it says when, and has no way in', async () => {
 
 test('while it is open, the booking email lets you into the video call', async () => {
   const fetch = open({ ...meeting, state: 'open' })
-  fetch.mockImplementation(async (url, options) => ({
-    ok: true,
+  fetch.mockImplementation(async (url) => ({
     status: 200,
-    json: async () =>
-      url.endsWith('/join/') ? { auth_token: 'tok' } : { ...meeting, state: 'open' },
-    options,
+    body: url.endsWith('/join/') ? { auth_token: 'tok' } : { ...meeting, state: 'open' },
   }))
   const join = await screen.findByRole('button', { name: 'Join video meeting' })
   expect(join).toBeDisabled() // It needs the email first.
@@ -68,13 +65,10 @@ test('a wrong email shows the reason and stays on the page', async () => {
   fetch.mockImplementation(async (url) =>
     url.endsWith('/join/')
       ? {
-          ok: false,
           status: 403,
-          json: async () => ({
-            detail: 'That is not the email address this visit was booked with.',
-          }),
+          body: { detail: 'That is not the email address this visit was booked with.' },
         }
-      : { ok: true, status: 200, json: async () => ({ ...meeting, state: 'open' }) },
+      : { status: 200, body: { ...meeting, state: 'open' } },
   )
   fireEvent.change(await screen.findByLabelText('Email address you booked with'), {
     target: { value: 'nope@example.com' },
@@ -99,11 +93,7 @@ test('while early it checks again by itself, and shows the way in once open', as
   await screen.findByText(/The room opens at/)
   expect(fetch).toHaveBeenCalledTimes(1)
 
-  fetch.mockImplementation(async () => ({
-    ok: true,
-    status: 200,
-    json: async () => ({ ...meeting, state: 'open' }),
-  }))
+  fetch.mockImplementation(async () => ({ status: 200, body: { ...meeting, state: 'open' } }))
   await vi.advanceTimersByTimeAsync(30_000)
   await waitFor(() =>
     expect(screen.getByRole('button', { name: 'Join video meeting' })).toBeInTheDocument(),
