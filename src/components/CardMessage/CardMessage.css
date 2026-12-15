@@ -1,0 +1,22 @@
+@reference "../../index.css";
+
+/* Takes the rest of the card, so the button sits at the bottom, like the card forms. */
+.card-message {
+  @apply flex flex-col;
+  flex: 1 0 auto;
+}
+
+.card-message-body {
+  margin: 0 7cqw;
+}
+
+.card-message-text {
+  @apply text-slate-brand text-center;
+  font-size: clamp(0.85rem, 3.8cqw, 1.2rem);
+  line-height: 1.45;
+}
+
+.card-message-actions {
+  @apply mt-auto flex flex-col;
+  padding: 5cqw 7cqw 4.5cqw;
+}

@@ -20,7 +20,6 @@
 
 .brand-logo-name {
   /* Regular weight and generous spacing echo the fine lines of the crest. */
-  font-size: 5.2cqw;
   letter-spacing: 0.09em;
   display: -webkit-box;
   -webkit-line-clamp: 3;

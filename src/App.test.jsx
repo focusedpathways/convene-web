@@ -43,6 +43,29 @@ test('home page shows the business brand and profile photo', async () => {
   expect(screen.getByRole('heading', { level: 1, name: 'Rae Lee, PhD' })).toBeInTheDocument()
 })
 
+test('the business name is set larger when it is short and smaller when it is long', async () => {
+  routeFetch({
+    ...cardRoutes,
+    '/api/brand/': { ...cardRoutes['/api/brand/'], name: 'Lee Coaching™' },
+  })
+  const { unmount } = renderCard('/')
+  // jsdom does not understand cqw, so read the style text itself.
+  expect((await screen.findByText('Lee Coaching')).getAttribute('style')).toContain('6.4cqw')
+  unmount()
+
+  routeFetch({
+    ...cardRoutes,
+    '/api/brand/': {
+      ...cardRoutes['/api/brand/'],
+      name: 'Institute for Resilient Leaders™ Focused Pathways®',
+    },
+  })
+  renderCard('/')
+  expect(
+    (await screen.findByText(/Institute for Resilient Leaders/)).getAttribute('style'),
+  ).toContain('4.3cqw')
+})
+
 test('a business that has set nothing shows the neutral card', () => {
   renderCard('/')
   expect(screen.getByText('Your Business')).toBeInTheDocument()
@@ -140,6 +163,18 @@ test('login sends the credentials and goes to the appointments page', async () =
     password: 'a-long-test-passphrase',
   })
   await waitFor(() => expect(fetch.mock.calls[1][1].headers.Authorization).toBe('Token abc'))
+})
+
+test('log in and sign up have Back to the card on the left and the main button on the right', () => {
+  for (const [path, main] of [
+    ['/login', 'Log in'],
+    ['/signup', 'Sign up'],
+  ]) {
+    const { unmount } = renderAt(path)
+    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('button', { name: main })).toBeInTheDocument()
+    unmount()
+  }
 })
 
 test('login shows the error from the API', async () => {

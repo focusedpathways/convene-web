@@ -35,6 +35,7 @@ export default function SignupForm() {
       id="signup-title"
       title="Sign up"
       error={error}
+      back={{ to: '/' }}
       submitLabel="Sign up"
       submitting={submitting}
       onSubmit={handleSubmit}

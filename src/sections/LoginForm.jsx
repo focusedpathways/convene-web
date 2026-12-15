@@ -32,6 +32,7 @@ export default function LoginForm() {
       id="login-title"
       title="Log in"
       error={error}
+      back={{ to: '/' }}
       submitLabel="Log in"
       submitting={submitting}
       onSubmit={handleSubmit}

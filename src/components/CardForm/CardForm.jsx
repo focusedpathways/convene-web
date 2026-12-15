@@ -34,16 +34,20 @@ export default function CardForm({
         )}
       </div>
       <div className="card-form-actions">
-        <div className={back ? 'card-form-buttons' : undefined}>
-          {back && (
+        {back ? (
+          <div className="card-form-buttons">
             <ActionLink variant="text" to={back.to}>
               Back
             </ActionLink>
-          )}
+            <ActionLink type="submit" disabled={submitting}>
+              {submitLabel}
+            </ActionLink>
+          </div>
+        ) : (
           <ActionLink type="submit" disabled={submitting}>
             {submitLabel}
           </ActionLink>
-        </div>
+        )}
         {links && <div className="card-form-links">{links}</div>}
       </div>
     </form>

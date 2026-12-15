@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { confirmPasswordReset } from '../api/auth.js'
-import Button from '../components/Button/Button.jsx'
-import FormField from '../components/FormField/FormField.jsx'
-import './ResetPasswordForm.css'
+import CardField from '../components/CardField/CardField.jsx'
+import CardForm from '../components/CardForm/CardForm.jsx'
+import CardMessage from '../components/CardMessage/CardMessage.jsx'
 
 // Where the link in the reset email lands: /reset-password?uid=...&token=...
 export default function ResetPasswordForm() {
@@ -34,46 +34,41 @@ export default function ResetPasswordForm() {
     }
   }
 
+  if (done) {
+    return (
+      <CardMessage
+        id="reset-title"
+        title="Password changed"
+        action={{ to: '/login', label: 'Log in' }}
+      >
+        Your password is changed. Log in with it.
+      </CardMessage>
+    )
+  }
+
   return (
-    <div className="reset-password">
-      <h1 className="reset-password-title">Choose a new password</h1>
-      {done ? (
-        <p role="status">
-          Your password is changed.{' '}
-          <Link className="reset-password-link" to="/login">
-            Log in
-          </Link>{' '}
-          with it.
-        </p>
-      ) : (
-        <form className="reset-password-form" onSubmit={handleSubmit}>
-          <FormField
-            label="New password"
-            name="newPassword"
-            type="password"
-            autoComplete="new-password"
-          />
-          <FormField
-            label="Confirm new password"
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-          />
-          {error && (
-            <p className="reset-password-error" role="alert">
-              {error}
-            </p>
-          )}
-          <Button disabled={submitting}>Save password</Button>
-        </form>
-      )}
-      {error && !done && (
-        <p className="reset-password-again">
-          <Link className="reset-password-link" to="/forgot-password">
-            Ask for a new link
-          </Link>
-        </p>
-      )}
-    </div>
+    <CardForm
+      id="reset-title"
+      title="Choose a new password"
+      error={error}
+      submitLabel="Save password"
+      submitting={submitting}
+      onSubmit={handleSubmit}
+      back={{ to: '/login' }}
+      links={error && <Link to="/forgot-password">Ask for a new link</Link>}
+    >
+      <CardField
+        label="New password"
+        name="newPassword"
+        type="password"
+        autoComplete="new-password"
+      />
+      <CardField
+        label="Confirm new password"
+        name="confirmPassword"
+        type="password"
+        autoComplete="new-password"
+      />
+    </CardForm>
   )
 }

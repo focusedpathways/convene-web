@@ -32,9 +32,9 @@ export default function App() {
       <Route path="settings/availability" element={<SettingsAvailability />} />
       <Route path="settings/policies" element={<SettingsPolicies />} />
       <Route path="settings/contact" element={<SettingsContact />} />
+      <Route path="forgot-password" element={<ForgotPassword />} />
+      <Route path="reset-password" element={<ResetPassword />} />
       <Route element={<Layout />}>
-        <Route path="forgot-password" element={<ForgotPassword />} />
-        <Route path="reset-password" element={<ResetPassword />} />
         <Route path="help" element={<Help />} />
         <Route path="*" element={<NotFound />} />
       </Route>
