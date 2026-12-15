@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { cardLink } from '../../utils/cardLink.js'
 import Icon from '../Icon/Icon.jsx'
 import './ShareButton.css'
 
@@ -7,7 +8,7 @@ export default function ShareButton({ label = 'Share card', title }) {
   const [status, setStatus] = useState('')
 
   async function share() {
-    const url = window.location.href
+    const url = cardLink()
     try {
       if (navigator.share) {
         await navigator.share({ title, url })

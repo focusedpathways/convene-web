@@ -7,6 +7,7 @@ import BrandProvider from './brand/BrandProvider.jsx'
 import ProfileProvider from './profile/ProfileProvider.jsx'
 import { answerAll, routeFetch } from './test/api.js'
 import { cardRoutes } from './test/card.js'
+import { cardLink } from './utils/cardLink.js'
 
 // Most tests need only the app and the login state.
 const renderAt = (path) =>
@@ -131,7 +132,7 @@ test('share card copies the link when there is no share sheet', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Share card' }))
 
   expect(await screen.findByText('Link copied')).toBeInTheDocument()
-  expect(writeText).toHaveBeenCalledWith(window.location.href)
+  expect(writeText).toHaveBeenCalledWith(cardLink())
 })
 
 test('unknown paths show the 404 page', () => {

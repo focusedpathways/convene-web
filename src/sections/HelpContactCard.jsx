@@ -12,8 +12,9 @@ export default function HelpContactCard() {
         </li>
         <li>select Join call / Log in to log in</li>
         <li>
-          select Share card to send the card to someone. If your device cannot share, the link is
-          copied for you.
+          select Share card to send the card to someone. The link shows up in messages and on social
+          sites as a small card with the person’s photo and name, and an invitation to save it,
+          share it and book time. If your device cannot share, the link is copied for you.
         </li>
       </ul>
       <p>
