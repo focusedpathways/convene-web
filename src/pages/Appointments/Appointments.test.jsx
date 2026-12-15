@@ -600,7 +600,7 @@ test('navigation is the same on every screen: Back on the left, the main action 
   expect(labels()).toEqual(['Back', 'Confirm new time'])
 })
 
-test('an attended visit says how long the call was, and flags a short one', async () => {
+test('an attended visit says how long the call was', async () => {
   const at = (offset) => new Date(Date.now() + offset).toISOString()
   await logIn([
     {
@@ -610,13 +610,12 @@ test('an attended visit says how long the call was, and flags a short one', asyn
       ends_at: at(1800000),
       status: 'attended',
       call_minutes: 2,
-      short_call: true,
       video_url: null,
     },
   ])
   await screen.findByText('Chat')
   open('Chat')
-  expect(screen.getByRole('status')).toHaveTextContent('Attended · 2 min (short call)')
+  expect(screen.getByRole('status')).toHaveTextContent('Attended · 2 min')
 })
 
 test('the owner can confirm or correct an automatic no-show', async () => {

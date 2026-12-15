@@ -7,11 +7,11 @@ import CardField from '../components/CardField/CardField.jsx'
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
 import './Settings.css'
 
-const FORM = 'settings-rules-form'
+const FORM = 'settings-policies-form'
 
-// The owner's business rules, in the card. Back on the left, the one main action (Save) on the right,
+// The owner's policies for clients, in the card. Back on the left, the one main action (Save) on the right,
 // like every other card screen.
-export default function SettingsRules() {
+export default function SettingsPolicies() {
   const { token, isOwner } = useAuth()
   const [values, setValues] = useState()
   const [error, setError] = useState('')
@@ -60,12 +60,12 @@ export default function SettingsRules() {
         aria-labelledby="settings-title"
       >
         <StepTitle as="h1" id="settings-title">
-          Business rules
+          Policies
         </StepTitle>
         {values && (
           <div className="settings-fields">
             <CardField
-              label="Mark a client absent after (minutes)"
+              label="Call a client a no-show if not in the room after (minutes)"
               type="number"
               inputMode="numeric"
               min="1"
@@ -74,22 +74,13 @@ export default function SettingsRules() {
               onChange={change('noShowAfterMinutes')}
             />
             <CardField
-              label="Clients can cancel or move until (hours before)"
+              label="Clients can cancel or reschedule until (hours before it starts)"
               type="number"
               inputMode="numeric"
               min="0"
               max="720"
               value={values.changeCutoffHours}
               onChange={change('changeCutoffHours')}
-            />
-            <CardField
-              label="Flag a call shorter than (minutes)"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              max="60"
-              value={values.shortCallMinutes}
-              onChange={change('shortCallMinutes')}
             />
           </div>
         )}

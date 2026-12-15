@@ -2,8 +2,8 @@
 
 /* cqw = 1% of the card's width, so the logo keeps the mockup's proportions. */
 .brand-logo {
-  @apply flex items-start text-ivory uppercase;
-  gap: 4cqw;
+  @apply flex items-center text-ivory uppercase;
+  gap: 3.6cqw;
 }
 
 .brand-logo-mark {
@@ -12,20 +12,22 @@
 }
 
 .brand-logo-words {
-  @apply flex flex-col whitespace-nowrap;
-  padding-top: 2cqw;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-}
-
-.brand-logo-eyebrow,
-.brand-logo-parent {
-  font-size: 3.4cqw;
+  @apply flex flex-col;
+  /* Centred on the crest; wide enough for two lines, never more than three. */
+  max-width: 56cqw;
+  line-height: 1.25;
 }
 
 .brand-logo-name {
-  font-size: 4.5cqw;
-  letter-spacing: 0.04em;
+  /* Regular weight and generous spacing echo the fine lines of the crest. */
+  font-size: 5.2cqw;
+  letter-spacing: 0.09em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .brand-logo-symbol {

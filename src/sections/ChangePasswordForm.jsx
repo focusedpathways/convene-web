@@ -7,7 +7,7 @@ import CardForm from '../components/CardForm/CardForm.jsx'
 
 // Where someone lands after logging in with the one-time password from their booking email.
 export default function ChangePasswordForm() {
-  const { token } = useAuth()
+  const { token, isOwner } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -38,6 +38,7 @@ export default function ChangePasswordForm() {
       title="Choose your password"
       intro="Enter the password you just logged in with (the one-time password from your email), then choose a password of your own."
       error={error}
+      back={{ to: isOwner ? '/settings' : '/appointments' }}
       submitLabel="Save password"
       submitting={submitting}
       onSubmit={handleSubmit}

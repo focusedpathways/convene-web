@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
+import { useBrand } from '../brand/BrandContext.js'
+import { businessName } from '../brand/businessName.js'
 import { useProfile } from '../profile/ProfileContext.js'
 import { contactFile } from '../utils/contactFile.js'
 import { imageDataUrl } from '../utils/imageDataUrl.js'
@@ -7,6 +9,7 @@ import './HomeActions.css'
 
 export default function HomeActions({ person: given }) {
   const { profile } = useProfile()
+  const { brand } = useBrand()
   const person = given ?? profile
   const [photo, setPhoto] = useState()
 
@@ -22,6 +25,7 @@ export default function HomeActions({ person: given }) {
   }, [person.photo])
 
   const file = contactFile(person, {
+    organization: businessName(brand),
     photo,
     links: [
       // The address this card is being viewed at.

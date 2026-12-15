@@ -8,7 +8,6 @@ export const profile = {
   lastName: 'Name',
   suffix: '',
   title: '',
-  organization: '',
   description: '',
   phones: [],
   email: 'you@example.com',

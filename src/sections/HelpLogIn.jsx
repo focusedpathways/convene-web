@@ -24,16 +24,16 @@ export default function HelpLogIn() {
         what you filled in to book it, and you can reschedule or cancel it until 24 hours before the
         start (a payment stays with the visit when you reschedule; a cancelled paid visit is not
         refunded). It also says how long is left until it starts. If you run the business, a small
-        settings button on your photo opens your settings: your contact details and photo, your
-        business&rsquo;s branding (name, logo and banner photo), your business rules (how long
-        before you mark a client absent, how late clients may cancel or move a visit, and what
-        counts as a short call) and your password. Also, the page lists every client&rsquo;s
-        booking, and a paid booking that needs a new time, or a visit that has ended and not been
-        closed out, stays at the top, labelled. Opening one shows the client&rsquo;s details and
-        note, and after a visit ends you can mark it <em>completed</em>, <em>attended</em> or{' '}
-        <em>no-show</em>. A no-show or very short call that the system worked out by itself stays at
-        the top for a day, marked <em>please check</em>, until you choose <em>Looks right</em> or
-        change it.
+        settings button on your photo opens your settings: your availability (the days and hours
+        clients can book, and how far ahead), your policies (how late clients may cancel or
+        reschedule a visit, and how long before you mark a client absent), your contact details and
+        photo, your business&rsquo;s branding (name, logo and banner photo) and your password. Also,
+        the page lists every client&rsquo;s booking, and a paid booking that needs a new time, or a
+        visit that has ended and not been closed out, stays at the top, labelled. Opening one shows
+        the client&rsquo;s details and note, and after a visit ends you can mark it{' '}
+        <em>completed</em>, <em>attended</em> or <em>no-show</em>. A no-show that the system worked
+        out by itself stays at the top for a day, marked <em>please check</em>, until you choose{' '}
+        <em>Looks right</em> or change it.
       </p>
       <p>
         Forgotten your password? Choose <em>Forgot your password?</em> on the log in page. Enter

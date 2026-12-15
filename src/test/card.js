@@ -6,7 +6,6 @@ export const cardRoutes = {
     last_name: 'Lee',
     suffix: 'PhD',
     title: 'Coach',
-    organization: 'Lee Coaching',
     description: 'I help people.',
     email: 'rae@example.com',
     profile_url: 'https://example.com/rae',
@@ -14,9 +13,7 @@ export const cardRoutes = {
     photo: '/api/media/profile/rae.jpg',
   },
   '/api/brand/': {
-    eyebrow: 'Studio of',
     name: 'Lee Coaching™',
-    tagline: 'A Rae Lee Company®',
     logo: '/api/media/brand/logo.png',
     hero: '',
   },

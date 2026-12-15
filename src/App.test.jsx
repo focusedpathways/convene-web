@@ -75,6 +75,7 @@ test('card actions save the contact and open the login page', async () => {
   const file = decodeURIComponent(save.getAttribute('href'))
   expect(file).toContain('FN:Rae Lee\\, PhD')
   expect(file).toContain('TEL;TYPE=WORK,VOICE:+14075550100')
+  expect(file).toContain('ORG:Lee Coaching')
 
   fireEvent.click(screen.getByRole('link', { name: 'Join call / Log in' }))
   expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()

@@ -28,7 +28,7 @@ export function statusLine(appointment, now) {
   if (appointment.status === 'attended') {
     const minutes = appointment.call_minutes
     const length = minutes == null ? '' : ` · ${minutes} min`
-    return `Attended${length}${appointment.short_call ? ' (short call)' : ''}`
+    return `Attended${length}`
   }
   if (appointment.status !== 'booked') return STATUS[appointment.status]
   if (now >= end) return 'Ended'

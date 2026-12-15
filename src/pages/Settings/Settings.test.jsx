@@ -17,7 +17,10 @@ vi.mock('../../components/Turnstile/Turnstile.jsx', async () => {
 
 afterEach(() => vi.unstubAllGlobals())
 
-const rules = { no_show_after_minutes: 10, change_cutoff_hours: 24, short_call_minutes: 5 }
+const rules = {
+  no_show_after_minutes: 10,
+  change_cutoff_hours: 24,
+}
 
 async function logInAs(isOwner) {
   const fetch = routeFetch({
@@ -59,8 +62,10 @@ test('a business still on the neutral card is nudged to set itself up', async ()
 test('the owner opens settings from the photo, changes a rule, and saves', async () => {
   const fetch = await logInAs(true)
   fireEvent.click(screen.getByRole('link', { name: /^Settings/ }))
-  fireEvent.click(await screen.findByRole('link', { name: /Business rules/ }))
-  const grace = await screen.findByLabelText('Mark a client absent after (minutes)')
+  fireEvent.click(await screen.findByRole('link', { name: /Policies/ }))
+  const grace = await screen.findByLabelText(
+    'Call a client a no-show if not in the room after (minutes)',
+  )
   expect(grace).toHaveValue(10)
 
   fireEvent.change(grace, { target: { value: '15' } })
@@ -72,7 +77,6 @@ test('the owner opens settings from the photo, changes a rule, and saves', async
   expect(JSON.parse(call[1].body)).toEqual({
     no_show_after_minutes: 15,
     change_cutoff_hours: 24,
-    short_call_minutes: 5,
   })
   // Back is on the left and returns to the settings menu.
   expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/settings')
@@ -84,7 +88,6 @@ test('the owner edits the contact details and saves them', async () => {
     last_name: 'McCollum',
     suffix: '',
     title: '',
-    organization: '',
     description: '',
     email: 'ryan@example.com',
     profile_url: '',
@@ -118,4 +121,39 @@ test('a client who opens /settings is sent to their appointments', async () => {
   )
   // Not logged in at all: asked to log in.
   expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+})
+
+test('the owner closes a day, sets how far ahead, and saves the availability', async () => {
+  const days = Array.from({ length: 7 }, (_, weekday) => ({
+    weekday,
+    open: weekday < 5,
+    start: '09:00',
+    end: '17:00',
+  }))
+  await logInAs(true)
+  const fetch = routeFetch({
+    '/api/appointments/': { time_zone: 'America/New_York', is_owner: true, appointments: [] },
+    '/api/availability/settings/': (body) => ({
+      days: body?.days ?? days,
+      max_days_ahead: body?.max_days_ahead ?? 60,
+      time_zone: 'America/New_York',
+    }),
+  })
+  fireEvent.click(screen.getByRole('link', { name: /^Settings/ }))
+  fireEvent.click(await screen.findByRole('link', { name: /Availability/ }))
+  fireEvent.click(await screen.findByRole('checkbox', { name: 'Monday' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+  expect(await screen.findByRole('status')).toHaveTextContent('Saved.')
+  const call = fetch.mock.calls.find(([, options]) => options?.method === 'PUT')
+  expect(JSON.parse(call[1].body).days[0].open).toBe(false)
+  expect(JSON.parse(call[1].body).max_days_ahead).toBe(60)
+})
+
+test('the change-password page has Back, to settings for the owner', async () => {
+  await logInAs(true)
+  fireEvent.click(screen.getByRole('link', { name: /^Settings/ }))
+  fireEvent.click(await screen.findByRole('link', { name: /Change password/ }))
+  await screen.findByRole('heading', { name: 'Choose your password' })
+  expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/settings')
+  expect(screen.getByRole('button', { name: 'Save password' })).toBeInTheDocument()
 })

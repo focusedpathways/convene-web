@@ -2,9 +2,7 @@
 // can change it. Pictures are uploaded on their own.
 export function fromServer(data) {
   return {
-    eyebrow: data.eyebrow,
     name: data.name,
-    tagline: data.tagline,
     logo: data.logo,
     hero: data.hero,
   }
@@ -37,9 +35,7 @@ export const saveBrand = (token, values) =>
     token,
     method: 'PUT',
     body: {
-      eyebrow: values.eyebrow,
       name: values.name,
-      tagline: values.tagline,
     },
   })
 

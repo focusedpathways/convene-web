@@ -81,18 +81,11 @@ export default function SettingsBrand() {
           Branding
         </StepTitle>
         <div className="settings-fields">
-          <CardField label="Business name" value={values.name} onChange={change('name')} />
           <CardField
-            label="Small line above the name"
-            optional
-            value={values.eyebrow}
-            onChange={change('eyebrow')}
-          />
-          <CardField
-            label="Line under the name"
-            optional
-            value={values.tagline}
-            onChange={change('tagline')}
+            label="Business name"
+            value={values.name}
+            onChange={change('name')}
+            maxLength={80}
           />
         </div>
         {[

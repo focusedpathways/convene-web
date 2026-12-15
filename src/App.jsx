@@ -13,7 +13,8 @@ import Schedule from './pages/Schedule/Schedule.jsx'
 import Settings from './pages/Settings/Settings.jsx'
 import SettingsBrand from './pages/SettingsBrand/SettingsBrand.jsx'
 import SettingsContact from './pages/SettingsContact/SettingsContact.jsx'
-import SettingsRules from './pages/SettingsRules/SettingsRules.jsx'
+import SettingsAvailability from './pages/SettingsAvailability/SettingsAvailability.jsx'
+import SettingsPolicies from './pages/SettingsPolicies/SettingsPolicies.jsx'
 import Signup from './pages/Signup/Signup.jsx'
 
 export default function App() {
@@ -28,7 +29,8 @@ export default function App() {
       <Route path="appointments" element={<Appointments />} />
       <Route path="settings" element={<Settings />} />
       <Route path="settings/brand" element={<SettingsBrand />} />
-      <Route path="settings/rules" element={<SettingsRules />} />
+      <Route path="settings/availability" element={<SettingsAvailability />} />
+      <Route path="settings/policies" element={<SettingsPolicies />} />
       <Route path="settings/contact" element={<SettingsContact />} />
       <Route element={<Layout />}>
         <Route path="forgot-password" element={<ForgotPassword />} />

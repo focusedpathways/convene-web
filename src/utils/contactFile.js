@@ -4,9 +4,9 @@ const escape = (value) => value.replace(/[\\,;]/g, '\\$&')
 // vCard lines are limited to 75 characters; longer ones continue after a space.
 const fold = (line) => line.match(/.{1,74}/g).join('\r\n ')
 
-// photo is a data URL; links are { label, url }.
-export function contactFile(person, { photo, links = [] } = {}) {
-  const { firstName, lastName, suffix, title, organization, phones, email } = person
+// organization is the business's name; photo is a data URL; links are { label, url }.
+export function contactFile(person, { organization = '', photo, links = [] } = {}) {
+  const { firstName, lastName, suffix, title, phones, email } = person
   const [, type, data] = photo?.match(/^data:image\/(\w+);base64,(.+)$/) ?? []
 
   return [

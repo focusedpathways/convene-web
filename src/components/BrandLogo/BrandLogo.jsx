@@ -1,18 +1,21 @@
 import { useBrand } from '../../brand/BrandContext.js'
 import './BrandLogo.css'
 
-// A trailing ™ or ® is set small and raised, as it is on the printed card.
+// Every ™ or ® is set small and raised, as it is on the printed card, wherever it falls.
 function Words({ text }) {
-  const [, words, mark] = text.match(/^(.*?)\s*([™®])?$/)
-  return (
-    <>
-      {words}
-      {mark && <sup className="brand-logo-symbol">{mark}</sup>}
-    </>
+  return text.split(/([™®])/).map((part, index) =>
+    /^[™®]$/.test(part) ? (
+      <sup className="brand-logo-symbol" key={index}>
+        {part}
+      </sup>
+    ) : (
+      part
+    ),
   )
 }
 
-// The business's logo and name. Sizes scale with the surrounding card.
+// The business's logo and name. The look is fixed: the name is always set in capitals at one
+// size and wraps to fit beside the logo, whatever the business types. Sizes scale with the card.
 export default function BrandLogo() {
   const { brand } = useBrand()
 
@@ -20,19 +23,9 @@ export default function BrandLogo() {
     <div className="brand-logo">
       {brand.logo && <img className="brand-logo-mark" src={brand.logo} alt="" />}
       <p className="brand-logo-words">
-        {brand.eyebrow && (
-          <span className="brand-logo-eyebrow">
-            <Words text={brand.eyebrow} />
-          </span>
-        )}
         <span className="brand-logo-name">
           <Words text={brand.name} />
         </span>
-        {brand.tagline && (
-          <span className="brand-logo-parent">
-            <Words text={brand.tagline} />
-          </span>
-        )}
       </p>
     </div>
   )

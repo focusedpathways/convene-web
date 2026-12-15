@@ -48,13 +48,13 @@
   @apply flex list-none flex-col;
   margin: 0 7cqw;
   padding: 0;
-  gap: 2cqw;
+  gap: 1.6cqw;
 }
 
 .settings-menu-link {
   @apply bg-mist/30 hover:bg-mist/50 focus-visible:outline-navy flex items-center rounded-xl outline-offset-2;
   gap: 3cqw;
-  padding: 3cqw 4cqw;
+  padding: 1.5cqw 4cqw;
 }
 
 .settings-menu-text {
@@ -119,4 +119,34 @@
 img.settings-picture {
   @apply bg-navy rounded-lg object-contain;
   padding: 1cqw;
+}
+
+/* Days and hours: one line per day. */
+.settings-hours {
+  @apply flex flex-col;
+  gap: 0.6cqw;
+}
+
+.settings-hours-day {
+  @apply text-navy grid items-center;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 2cqw;
+  font-size: clamp(0.8rem, 3.6cqw, 1.05rem);
+}
+
+.settings-hours-name {
+  @apply flex items-center font-semibold;
+  gap: 2cqw;
+}
+
+.settings-hours-name input {
+  width: 4.5cqw;
+  height: 4.5cqw;
+  accent-color: var(--color-navy);
+}
+
+.settings-time {
+  @apply text-navy border-mist rounded-lg border bg-white disabled:opacity-40;
+  padding: 0.5cqw 1.5cqw;
+  font-size: inherit;
 }

@@ -4,7 +4,8 @@ import './CardForm.css'
 
 // A form that fills the card under its header: a title, the fields (`children`, usually
 // CardField), an error message, one main button, and `links` (such as "Sign up") beneath it.
-// `intro` is a sentence of explanation under the title. Wrap two short fields in
+// `back` ({ to }) adds a quiet Back on the left, with the main button on the right, like the other
+// card screens. `intro` is a sentence of explanation under the title. Wrap two short fields in
 // <div className="card-form-row"> to put them side by side.
 export default function CardForm({
   title,
@@ -14,6 +15,7 @@ export default function CardForm({
   submitLabel,
   submitting,
   onSubmit,
+  back,
   links,
   children,
 }) {
@@ -32,9 +34,16 @@ export default function CardForm({
         )}
       </div>
       <div className="card-form-actions">
-        <ActionLink type="submit" disabled={submitting}>
-          {submitLabel}
-        </ActionLink>
+        <div className={back ? 'card-form-buttons' : undefined}>
+          {back && (
+            <ActionLink variant="text" to={back.to}>
+              Back
+            </ActionLink>
+          )}
+          <ActionLink type="submit" disabled={submitting}>
+            {submitLabel}
+          </ActionLink>
+        </div>
         {links && <div className="card-form-links">{links}</div>}
       </div>
     </form>

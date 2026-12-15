@@ -28,6 +28,11 @@
   padding: 5cqw 7cqw 4.5cqw;
 }
 
+.card-form-buttons {
+  @apply grid grid-cols-2 items-center;
+  gap: 2.5cqw;
+}
+
 .card-form-links {
   @apply text-slate-brand flex flex-col items-center;
   gap: 1.5cqw;

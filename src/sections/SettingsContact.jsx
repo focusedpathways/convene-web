@@ -113,12 +113,6 @@ export default function SettingsContact() {
           <CardField label="Suffix" optional value={values.suffix} onChange={change('suffix')} />
           <CardField label="Title" optional value={values.title} onChange={change('title')} />
           <CardField
-            label="Organization"
-            optional
-            value={values.organization}
-            onChange={change('organization')}
-          />
-          <CardField
             label="One-line description"
             optional
             value={values.description}
