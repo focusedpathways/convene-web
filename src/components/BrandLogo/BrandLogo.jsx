@@ -1,26 +1,38 @@
-import crest from '../../assets/brand/crest.svg'
+import { useBrand } from '../../brand/BrandContext.js'
 import './BrandLogo.css'
 
-// Swap the logo by passing different props. Sizes scale with the surrounding card.
-export default function BrandLogo({
-  mark = crest,
-  eyebrow = 'Institute for',
-  name = 'Resilient Leaders',
-  parent = 'Focused Pathways',
-}) {
+// A trailing ™ or ® is set small and raised, as it is on the printed card.
+function Words({ text }) {
+  const [, words, mark] = text.match(/^(.*?)\s*([™®])?$/)
+  return (
+    <>
+      {words}
+      {mark && <sup className="brand-logo-symbol">{mark}</sup>}
+    </>
+  )
+}
+
+// The business's logo and name. Sizes scale with the surrounding card.
+export default function BrandLogo() {
+  const { brand } = useBrand()
+
   return (
     <div className="brand-logo">
-      <img className="brand-logo-mark" src={mark} alt="" />
+      {brand.logo && <img className="brand-logo-mark" src={brand.logo} alt="" />}
       <p className="brand-logo-words">
-        <span className="brand-logo-eyebrow">{eyebrow}</span>
+        {brand.eyebrow && (
+          <span className="brand-logo-eyebrow">
+            <Words text={brand.eyebrow} />
+          </span>
+        )}
         <span className="brand-logo-name">
-          {name}
-          <sup className="brand-logo-symbol">™</sup>
+          <Words text={brand.name} />
         </span>
-        <span className="brand-logo-parent">
-          {parent}
-          <sup className="brand-logo-symbol">®</sup>
-        </span>
+        {brand.tagline && (
+          <span className="brand-logo-parent">
+            <Words text={brand.tagline} />
+          </span>
+        )}
       </p>
     </div>
   )

@@ -3,8 +3,12 @@ import { MemoryRouter } from 'react-router'
 import { expect, test, vi } from 'vitest'
 import App from './App.jsx'
 import AuthProvider from './auth/AuthProvider.jsx'
+import BrandProvider from './brand/BrandProvider.jsx'
+import ProfileProvider from './profile/ProfileProvider.jsx'
 import { routeFetch } from './test/api.js'
+import { cardRoutes } from './test/card.js'
 
+// Most tests need only the app and the login state.
 const renderAt = (path) =>
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -14,64 +18,92 @@ const renderAt = (path) =>
     </MemoryRouter>,
   )
 
-test('home page shows the brand and profile photo', () => {
-  renderAt('/')
-  expect(screen.getByText('Resilient Leaders')).toBeInTheDocument()
-  expect(screen.getByRole('img', { name: 'Ryan McCollum' })).toBeInTheDocument()
-  expect(screen.getByRole('heading', { level: 1, name: 'Ryan McCollum, MDiv' })).toBeInTheDocument()
+// The card tests also load the business's profile and brand from the server.
+const renderCard = (path) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AuthProvider>
+        <BrandProvider>
+          <ProfileProvider>
+            <App />
+          </ProfileProvider>
+        </BrandProvider>
+      </AuthProvider>
+    </MemoryRouter>,
+  )
+
+test('home page shows the business brand and profile photo', async () => {
+  routeFetch(cardRoutes)
+  renderCard('/')
+  expect(await screen.findByText('Lee Coaching')).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'Rae Lee' })).toHaveAttribute(
+    'src',
+    '/api/media/profile/rae.jpg',
+  )
+  expect(screen.getByRole('heading', { level: 1, name: 'Rae Lee, PhD' })).toBeInTheDocument()
 })
 
-test('contact details can be tapped to call or email', () => {
-  renderAt('/')
-  expect(screen.getByRole('link', { name: '407 457 2509' })).toHaveAttribute(
-    'href',
-    'tel:+14074572509',
-  )
-  expect(screen.getByRole('link', { name: 'ryan@focusedpathways.com' })).toHaveAttribute(
-    'href',
-    'mailto:ryan@focusedpathways.com',
-  )
-  expect(
-    screen.getByRole('link', { name: 'focusedpathways.com/network/ryan-mccollum' }),
-  ).toHaveAttribute('href', 'https://focusedpathways.com/network/ryan-mccollum')
+test('a business that has set nothing shows the neutral card', () => {
+  renderCard('/')
+  expect(screen.getByText('Your Business')).toBeInTheDocument()
+  expect(screen.queryByText(/Resilient Leaders/)).not.toBeInTheDocument()
 })
 
-test('card actions save the contact and open the login page', () => {
-  renderAt('/')
+test('contact details can be tapped to call or email', async () => {
+  routeFetch(cardRoutes)
+  renderCard('/')
+  expect(await screen.findByRole('link', { name: '407 555 0100' })).toHaveAttribute(
+    'href',
+    'tel:+14075550100',
+  )
+  expect(screen.getByRole('link', { name: 'rae@example.com' })).toHaveAttribute(
+    'href',
+    'mailto:rae@example.com',
+  )
+  expect(screen.getByRole('link', { name: 'example.com/rae' })).toHaveAttribute(
+    'href',
+    'https://example.com/rae',
+  )
+})
+
+test('card actions save the contact and open the login page', async () => {
+  routeFetch(cardRoutes)
+  renderCard('/')
+  await screen.findByText('Lee Coaching')
   const save = screen.getByRole('link', { name: 'Save to contacts' })
-  expect(save).toHaveAttribute('download', 'Ryan-McCollum.vcf')
+  expect(save).toHaveAttribute('download', 'Rae-Lee.vcf')
   const file = decodeURIComponent(save.getAttribute('href'))
-  expect(file).toContain('FN:Ryan McCollum\\, MDiv')
-  expect(file).toContain('TEL;TYPE=WORK,VOICE:+14074572509')
+  expect(file).toContain('FN:Rae Lee\\, PhD')
+  expect(file).toContain('TEL;TYPE=WORK,VOICE:+14075550100')
 
   fireEvent.click(screen.getByRole('link', { name: 'Join call / Log in' }))
   expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
 })
 
 test('the saved contact includes the photo, card link and profile link', async () => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({
-      ok: true,
-      blob: async () => new Blob(['photo'], { type: 'image/jpeg' }),
-    }),
+  const server = routeFetch(cardRoutes)
+  server.mockImplementation(async (url) =>
+    url.startsWith('/api/media/')
+      ? { ok: true, blob: async () => new Blob(['photo'], { type: 'image/jpeg' }) }
+      : { ok: true, status: 200, json: async () => cardRoutes[url] },
   )
-  renderAt('/')
-  const save = screen.getByRole('link', { name: 'Save to contacts' })
+  renderCard('/')
+  const save = await screen.findByRole('link', { name: 'Save to contacts' })
 
   await waitFor(() =>
     expect(decodeURIComponent(save.getAttribute('href'))).toContain('PHOTO;ENCODING=b;TYPE=JPEG:'),
   )
   const file = decodeURIComponent(save.getAttribute('href'))
   expect(file).toContain(`item1.URL:${window.location.href}`)
-  expect(file).toContain('item2.URL:https://focusedpathways.com/network/ryan-mccollum')
+  expect(file).toContain('item2.URL:https://example.com/rae')
 })
 
 test('share card copies the link when there is no share sheet', async () => {
+  routeFetch(cardRoutes)
   const writeText = vi.fn().mockResolvedValue()
   vi.stubGlobal('navigator', { clipboard: { writeText } })
-  renderAt('/')
-  expect(screen.getByText('© 2027 by Focused Pathways®')).toBeInTheDocument()
+  renderCard('/')
+  expect(await screen.findByText('© 2027 by Focused Pathways®')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Share card' }))
 
   expect(await screen.findByText('Link copied')).toBeInTheDocument()
@@ -97,7 +129,7 @@ test('login sends the credentials and goes to the appointments page', async () =
     '/api/appointments/': { time_zone: 'America/New_York', appointments: [] },
   })
   renderAt('/login')
-  fill('Email or username', 'sam')
+  fill('Email', 'sam')
   fill('Password', 'a-long-test-passphrase')
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
@@ -112,7 +144,7 @@ test('login sends the credentials and goes to the appointments page', async () =
 test('login shows the error from the API', async () => {
   mockApi({ non_field_errors: ['Unable to log in with provided credentials.'] }, false, 400)
   renderAt('/login')
-  fill('Email or username', 'sam')
+  fill('Email', 'sam')
   fill('Password', 'wrong')
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
@@ -122,7 +154,8 @@ test('login shows the error from the API', async () => {
 test('signup blocks mismatched passwords without calling the API', () => {
   const fetch = mockApi({})
   renderAt('/signup')
-  fill('Username', 'sam')
+  fill('First name', 'Sam')
+  fill('Last name', 'Rivera')
   fill('Email', 'sam@example.com')
   fill('Password', 'a-long-test-passphrase')
   fill('Confirm password', 'something-else')
@@ -130,6 +163,41 @@ test('signup blocks mismatched passwords without calling the API', () => {
 
   expect(screen.getByRole('alert')).toHaveTextContent('Passwords do not match.')
   expect(fetch).not.toHaveBeenCalled()
+})
+
+test('signup sends first and last name and the email, with no separate username', async () => {
+  const fetch = routeFetch({ '/api/auth/signup/': { body: { token: 'abc' }, status: 201 } })
+  renderAt('/signup')
+  expect(screen.queryByLabelText('Username')).not.toBeInTheDocument()
+  fill('First name', 'Sam')
+  fill('Last name', 'Rivera')
+  fill('Email', 'sam@example.com')
+  fill('Password', 'a-long-test-passphrase')
+  fill('Confirm password', 'a-long-test-passphrase')
+  fireEvent.click(screen.getByRole('button', { name: 'Sign up' }))
+
+  await waitFor(() => expect(fetch).toHaveBeenCalled())
+  expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
+    first_name: 'Sam',
+    last_name: 'Rivera',
+    email: 'sam@example.com',
+    password: 'a-long-test-passphrase',
+  })
+})
+
+test('log in and sign up are the card, each linking to the other', () => {
+  const { container, unmount } = renderAt('/login')
+  // The same shell as the home and scheduling pages, not the plain page layout.
+  expect(container.querySelector('.card')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/signup')
+  expect(screen.getByRole('link', { name: 'Forgot your password?' })).toBeInTheDocument()
+  unmount()
+
+  const signup = renderAt('/signup')
+  expect(signup.container.querySelector('.card')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Sign up' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login')
 })
 
 test('help explains booking, payment and video meetings', () => {

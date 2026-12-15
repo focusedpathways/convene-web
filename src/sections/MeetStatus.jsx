@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
-import { fetchMeeting } from '../api/meeting.js'
+import { fetchMeeting, joinMeeting } from '../api/meeting.js'
+import { useAuth } from '../auth/AuthContext.js'
+import CardField from '../components/CardField/CardField.jsx'
+import { leaveTo } from '../utils/leaveTo.js'
 import './MeetStatus.css'
 
 // How often to ask again while the room has not opened yet, in milliseconds.
@@ -21,7 +24,25 @@ const when = (iso, timeZone) =>
 
 // The inside of the video meeting page: whether the room is open yet, and the way in when it is.
 export default function MeetStatus({ room }) {
+  const { token } = useAuth()
   const [meeting, setMeeting] = useState({ status: 'loading' })
+  const [email, setEmail] = useState('')
+  const [joining, setJoining] = useState(false)
+  const [error, setError] = useState('')
+
+  // Someone logged in is let in as themselves; anyone else proves it with the booking's email,
+  // so the call records who actually came.
+  async function join(event) {
+    event.preventDefault()
+    setError('')
+    setJoining(true)
+    try {
+      leaveTo(await joinMeeting(room, { token, email }))
+    } catch (failure) {
+      setError(failure.message)
+      setJoining(false)
+    }
+  }
 
   useEffect(() => {
     let current = true
@@ -70,9 +91,26 @@ export default function MeetStatus({ room }) {
             </p>
           )}
           {meeting.state === 'open' && (
-            <div className="meet-join">
-              <ActionLink href={meeting.joinUrl}>Join video meeting</ActionLink>
-            </div>
+            <form className="meet-join" onSubmit={join}>
+              {!token && (
+                <CardField
+                  label="Email address you booked with"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              )}
+              {error && (
+                <p className="meet-note" role="alert">
+                  {error}
+                </p>
+              )}
+              <ActionLink type="submit" disabled={joining || (!token && email.trim() === '')}>
+                {joining ? 'Opening…' : 'Join video meeting'}
+              </ActionLink>
+            </form>
           )}
           {meeting.state === 'closed' && (
             <p className="meet-note">This meeting has ended. Thank you for coming.</p>

@@ -27,8 +27,14 @@
 }
 
 .meet-join {
-  @apply flex justify-center;
+  @apply flex flex-col items-center;
+  gap: 3cqw;
   margin-top: 6cqw;
+  text-align: left;
+}
+
+.meet-join .card-field {
+  width: 100%;
 }
 
 .meet-join .action-link {

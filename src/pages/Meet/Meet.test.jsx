@@ -1,9 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import App from '../../App.jsx'
 import AuthProvider from '../../auth/AuthProvider.jsx'
 import { routeFetch } from '../../test/api.js'
+import { leaveTo } from '../../utils/leaveTo.js'
+
+vi.mock('../../utils/leaveTo.js', () => ({ leaveTo: vi.fn() }))
 
 const meeting = {
   service: 'Discovery call',
@@ -30,13 +33,54 @@ test('before the room opens it says when, and has no way in', async () => {
   open({ ...meeting, state: 'early' })
   expect(await screen.findByText('Discovery call')).toBeInTheDocument()
   expect(screen.getByText(/The room opens at .*8:45 AM EST/)).toBeInTheDocument()
-  expect(screen.queryByRole('link', { name: 'Join video meeting' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Join video meeting' })).not.toBeInTheDocument()
+  // Back returns to the appointments list, not the landing page.
+  expect(screen.getByRole('link', { name: 'Back to appointments' })).toHaveAttribute(
+    'href',
+    '/appointments',
+  )
 })
 
-test('while it is open there is a button into the Daily room', async () => {
-  open({ ...meeting, state: 'open', join_url: 'https://x.daily.co/c-abc' })
-  const join = await screen.findByRole('link', { name: 'Join video meeting' })
-  expect(join).toHaveAttribute('href', 'https://x.daily.co/c-abc')
+test('while it is open, the booking email lets you into the Daily room', async () => {
+  const fetch = open({ ...meeting, state: 'open' })
+  fetch.mockImplementation(async (url, options) => ({
+    ok: true,
+    status: 200,
+    json: async () =>
+      url.endsWith('/join/')
+        ? { join_url: 'https://x.daily.co/c-abc?t=tok' }
+        : { ...meeting, state: 'open' },
+    options,
+  }))
+  const join = await screen.findByRole('button', { name: 'Join video meeting' })
+  expect(join).toBeDisabled() // It needs the email first.
+  fireEvent.change(screen.getByLabelText('Email address you booked with'), {
+    target: { value: 'taylor@example.com' },
+  })
+  fireEvent.click(join)
+  await waitFor(() => expect(leaveTo).toHaveBeenCalledWith('https://x.daily.co/c-abc?t=tok'))
+  const call = fetch.mock.calls.find(([url]) => url.endsWith('/join/'))
+  expect(JSON.parse(call[1].body)).toEqual({ email: 'taylor@example.com' })
+})
+
+test('a wrong email shows the reason and stays on the page', async () => {
+  const fetch = open({ ...meeting, state: 'open' })
+  fetch.mockImplementation(async (url) =>
+    url.endsWith('/join/')
+      ? {
+          ok: false,
+          status: 403,
+          json: async () => ({
+            detail: 'That is not the email address this visit was booked with.',
+          }),
+        }
+      : { ok: true, status: 200, json: async () => ({ ...meeting, state: 'open' }) },
+  )
+  fireEvent.change(await screen.findByLabelText('Email address you booked with'), {
+    target: { value: 'nope@example.com' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Join video meeting' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('not the email address')
 })
 
 test('after it ends it says so', async () => {
@@ -58,10 +102,10 @@ test('while early it checks again by itself, and shows the way in once open', as
   fetch.mockImplementation(async () => ({
     ok: true,
     status: 200,
-    json: async () => ({ ...meeting, state: 'open', join_url: 'https://x.daily.co/c-abc' }),
+    json: async () => ({ ...meeting, state: 'open' }),
   }))
   await vi.advanceTimersByTimeAsync(30_000)
   await waitFor(() =>
-    expect(screen.getByRole('link', { name: 'Join video meeting' })).toBeInTheDocument(),
+    expect(screen.getByRole('button', { name: 'Join video meeting' })).toBeInTheDocument(),
   )
 })

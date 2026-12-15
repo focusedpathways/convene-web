@@ -1,12 +1,13 @@
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
 import StepTitle from '../components/StepTitle/StepTitle.jsx'
-import { fullName } from '../data/profile.js'
+import { useProfile } from '../profile/ProfileContext.js'
 import { calendarFile } from '../utils/calendarFile.js'
 import { dayLabel, timeLabel } from '../utils/format.js'
 import './ScheduleConfirmed.css'
 
 // Shown once the booking is saved. `booking` is what the server answered: its id and start time.
 export default function ScheduleConfirmed({ date, time, service, email, booking }) {
+  const { fullName } = useProfile()
   const file = calendarFile({
     id: booking.id,
     title: `${service.title} with ${fullName}`,

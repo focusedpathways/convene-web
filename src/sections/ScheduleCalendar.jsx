@@ -4,13 +4,18 @@ import { dateKey } from '../utils/format.js'
 import './ScheduleCalendar.css'
 
 // `availability` is { days: { '2026-12-16': [...] } } from the server; a day with times is open.
-export default function ScheduleCalendar({ availability, date, onChange }) {
+export default function ScheduleCalendar({
+  availability,
+  date,
+  onChange,
+  title = 'Schedule a visit',
+}) {
   const openDays = Object.keys(availability?.days ?? {}).sort()
   const [year, month, day] = (openDays.at(-1) ?? dateKey(new Date())).split('-').map(Number)
 
   return (
     <section className="schedule-calendar" aria-labelledby="schedule-title">
-      <StepTitle id="schedule-title">Schedule a visit</StepTitle>
+      <StepTitle id="schedule-title">{title}</StepTitle>
       <Calendar
         value={date}
         onChange={onChange}

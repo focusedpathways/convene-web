@@ -1,0 +1,92 @@
+@reference "../../index.css";
+
+.appointment-item {
+  @apply list-none;
+}
+
+/* The whole row is one button: minimal, and it opens the appointment. */
+.appointment-card {
+  @apply bg-mist/30 hover:bg-mist/50 focus-visible:outline-navy flex w-full cursor-pointer items-center rounded-xl text-left outline-offset-2;
+  gap: 3cqw;
+  padding: 1.8cqw 3cqw 1.8cqw 1.8cqw;
+}
+
+.appointment-chevron {
+  @apply text-navy;
+  flex: none;
+  font-size: clamp(1.2rem, 6cqw, 1.8rem);
+  line-height: 1;
+}
+
+/* Paid, but the time was lost: the one that needs the owner to act. */
+.appointment-card.reschedule {
+  @apply border-orange border-l-4;
+}
+
+.appointment-date {
+  @apply bg-navy text-ivory flex flex-col items-center justify-center rounded-lg text-center;
+  flex: none;
+  width: 13cqw;
+  padding: 1cqw 0;
+  line-height: 1.1;
+}
+
+.appointment-date-month,
+.appointment-date-weekday {
+  @apply font-semibold tracking-widest;
+  font-size: clamp(0.55rem, 2.2cqw, 0.75rem);
+}
+
+.appointment-date-day {
+  @apply font-bold;
+  font-size: clamp(1rem, 5cqw, 1.6rem);
+}
+
+.appointment-card.cancelled .appointment-date {
+  @apply bg-slate-brand;
+}
+
+.appointment-card.cancelled {
+  @apply opacity-75;
+}
+
+.appointment-body {
+  @apply flex flex-col;
+  flex: 1;
+  min-width: 0;
+  gap: 0.6cqw;
+}
+
+.appointment-title {
+  @apply text-navy font-semibold wrap-anywhere;
+  font-size: clamp(0.9rem, 4.2cqw, 1.3rem);
+  line-height: 1.25;
+}
+
+.appointment-card.cancelled .appointment-title {
+  @apply line-through;
+}
+
+.appointment-time {
+  @apply text-slate-brand;
+  font-size: clamp(0.75rem, 3.4cqw, 1.1rem);
+}
+
+.appointment-chip {
+  @apply text-navy w-fit rounded-full font-semibold;
+  padding: 0.3cqw 2.4cqw;
+  font-size: clamp(0.65rem, 2.8cqw, 0.9rem);
+}
+
+.appointment-chip.booked {
+  @apply border-navy/50 border;
+}
+
+.appointment-chip.cancelled {
+  @apply bg-mist/60;
+}
+
+/* A pale amber: orange itself is too light for text on ivory, so the words stay navy. */
+.appointment-chip.reschedule {
+  background: #fbe6bd;
+}

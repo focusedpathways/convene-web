@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { login } from '../api/auth.js'
 import { useAuth } from '../auth/AuthContext.js'
-import Button from '../components/Button/Button.jsx'
-import FormField from '../components/FormField/FormField.jsx'
-import './LoginForm.css'
+import CardField from '../components/CardField/CardField.jsx'
+import CardForm from '../components/CardForm/CardForm.jsx'
 
 export default function LoginForm() {
   const { signIn } = useAuth()
@@ -29,34 +28,24 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="login">
-      <h1 className="login-title">Log in</h1>
-      <form className="login-form" onSubmit={handleSubmit}>
-        <FormField label="Email or username" name="username" autoComplete="username" />
-        <FormField
-          label="Password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-        />
-        {error && (
-          <p className="login-error" role="alert">
-            {error}
-          </p>
-        )}
-        <Button disabled={submitting}>Log in</Button>
-      </form>
-      <p className="login-switch">
-        <Link className="login-link" to="/forgot-password">
-          Forgot your password?
-        </Link>
-      </p>
-      <p className="login-switch">
-        No account?{' '}
-        <Link className="login-link" to="/signup">
-          Sign up
-        </Link>
-      </p>
-    </div>
+    <CardForm
+      id="login-title"
+      title="Log in"
+      error={error}
+      submitLabel="Log in"
+      submitting={submitting}
+      onSubmit={handleSubmit}
+      links={
+        <>
+          <Link to="/forgot-password">Forgot your password?</Link>
+          <span>
+            No account? <Link to="/signup">Sign up</Link>
+          </span>
+        </>
+      }
+    >
+      <CardField label="Email" name="username" autoComplete="username" />
+      <CardField label="Password" name="password" type="password" autoComplete="current-password" />
+    </CardForm>
   )
 }

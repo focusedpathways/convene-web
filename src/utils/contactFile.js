@@ -13,7 +13,7 @@ export function contactFile(person, { photo, links = [] } = {}) {
     'BEGIN:VCARD',
     'VERSION:3.0',
     `N:${escape(lastName)};${escape(firstName)};;;${escape(suffix)}`,
-    `FN:${escape(`${firstName} ${lastName}, ${suffix}`)}`,
+    `FN:${escape(`${firstName} ${lastName}${suffix ? `, ${suffix}` : ''}`)}`,
     `TITLE:${escape(title)}`,
     `ORG:${escape(organization)}`,
     ...phones.map((phone) => `TEL;TYPE=WORK,VOICE:${phone.number}`),

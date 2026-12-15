@@ -1,6 +1,7 @@
-import { fullName } from '../../data/profile.js'
+import { useProfile } from '../../profile/ProfileContext.js'
 import './ProfileName.css'
 
-export default function ProfileName({ name = fullName }) {
-  return <h1 className="profile-name">{name}</h1>
+export default function ProfileName({ name }) {
+  const { fullName } = useProfile()
+  return <h1 className="profile-name">{name ?? fullName}</h1>
 }

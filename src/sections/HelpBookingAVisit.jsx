@@ -55,9 +55,11 @@ export default function HelpBookingAVisit() {
         </li>
         <li>
           Every visit has its own video meeting. Its link is in your email and in the calendar file,
-          and appears as <em>Join video meeting</em> under Appointments once you log in. The link
-          opens a page that lets you into the meeting from 15 minutes before the start until an hour
-          after the end. Before then, the page tells you when it opens.
+          and appears as <em>Join video meeting</em> when you open the visit under Appointments. The
+          link opens a page that lets you into the meeting from 15 minutes before the start until an
+          hour after the end, so you can leave and come back if you have trouble. Before then, the
+          page tells you when it opens. If you open the link without being logged in, it asks for
+          the email address you booked with, so we know you were there.
         </li>
       </ul>
 
@@ -66,7 +68,10 @@ export default function HelpBookingAVisit() {
         <li>
           Payments are by card and are processed by Stripe. Your card number never reaches us.
         </li>
-        <li>Payments are non-refundable.</li>
+        <li>
+          Payments are non-refundable, including when a visit is missed. If you do not enter the
+          meeting within 10 minutes of the start, the visit is marked a no-show.
+        </li>
         <li>
           If you pay just as your hold runs out and someone else has taken the time, your payment is
           kept safe and we will email you to choose a new time. You will not need to pay again, and

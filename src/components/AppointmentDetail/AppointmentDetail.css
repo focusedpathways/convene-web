@@ -1,0 +1,70 @@
+@reference "../../index.css";
+
+.appointment-detail {
+  @apply flex flex-col;
+  gap: 3cqw;
+  margin-top: 2cqw;
+}
+
+.appointment-detail-head {
+  @apply bg-mist/30 flex items-center rounded-xl;
+  gap: 3.5cqw;
+  padding: 3cqw;
+}
+
+.appointment-client {
+  @apply text-slate-brand wrap-anywhere;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+  line-height: 1.4;
+}
+
+.appointment-client-name {
+  @apply text-navy font-semibold;
+}
+
+.appointment-client a {
+  @apply text-navy underline;
+}
+
+.appointment-client .appointment-note {
+  @apply italic;
+}
+
+.appointment-actions {
+  @apply flex flex-wrap items-center;
+  gap: 1cqw 3cqw;
+  margin-top: 1cqw;
+}
+
+/* Buttons here hug their words instead of filling a row. */
+.appointment-actions .action-link {
+  min-height: clamp(2.25rem, 8cqw, 2.75rem);
+  padding: 0 3cqw;
+  font-size: clamp(0.75rem, 3.5cqw, 1.05rem);
+}
+
+.appointment-actions .action-link.text {
+  @apply underline;
+  padding: 0;
+}
+
+.appointment-statusline {
+  @apply text-navy font-semibold;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+}
+
+.appointment-error {
+  @apply text-slate-brand font-semibold;
+  font-size: clamp(0.75rem, 3.4cqw, 1rem);
+}
+
+.appointment-fine {
+  @apply text-slate-brand;
+  font-size: clamp(0.7rem, 3cqw, 0.95rem);
+}
+
+.appointment-confirm {
+  @apply bg-mist/30 text-navy rounded-xl font-semibold;
+  padding: 3cqw;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
+}

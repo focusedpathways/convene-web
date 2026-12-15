@@ -14,7 +14,9 @@ async function postAuth(path, body) {
       ? Object.entries(data).flatMap(([field, errors]) =>
           [errors]
             .flat()
-            .map((error) => (field === 'non_field_errors' ? error : `${field}: ${error}`)),
+            .map((error) =>
+              field === 'non_field_errors' ? error : `${field.replaceAll('_', ' ')}: ${error}`,
+            ),
         )
       : ['Something went wrong. Please try again.']
   throw new Error(messages.join('\n'))
@@ -32,7 +34,12 @@ export async function login(credentials) {
   }
 }
 
-export const signup = async (details) => (await postAuth('signup', details)).token
+// Resolves to { token, isOwner }: on an installation with no owner yet, the first account to sign
+// up is the owner.
+export async function signup(details) {
+  const { token, is_owner: isOwner } = await postAuth('signup', details)
+  return { token, isOwner: Boolean(isOwner) }
+}
 
 // Asks for a reset link by email. It answers the same whether or not the email has an account.
 export async function requestPasswordReset({ email, turnstileToken }) {

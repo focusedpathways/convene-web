@@ -15,8 +15,8 @@ export default function Meet() {
       <CardHero />
       <MeetStatus room={room} />
       <div className="meet-back">
-        <ActionLink variant="text" to="/">
-          Back to card
+        <ActionLink variant="text" to="/appointments">
+          Back to appointments
         </ActionLink>
       </div>
     </CardPage>

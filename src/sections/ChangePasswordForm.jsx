@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { changePassword } from '../api/auth.js'
 import { useAuth } from '../auth/AuthContext.js'
-import Button from '../components/Button/Button.jsx'
-import FormField from '../components/FormField/FormField.jsx'
-import './ChangePasswordForm.css'
+import CardField from '../components/CardField/CardField.jsx'
+import CardForm from '../components/CardForm/CardForm.jsx'
 
 // Where someone lands after logging in with the one-time password from their booking email.
 export default function ChangePasswordForm() {
@@ -34,31 +33,27 @@ export default function ChangePasswordForm() {
   }
 
   return (
-    <div className="change-password">
-      <h1 className="change-password-title">Choose your password</h1>
-      <p className="change-password-hint">
-        Enter the one-time password from your email, then a new password of your own.
-      </p>
-      <form className="change-password-form" onSubmit={handleSubmit}>
-        <FormField
-          label="One-time password"
-          name="currentPassword"
-          type="password"
-          autoComplete="current-password"
-        />
-        <FormField
-          label="New password"
-          name="newPassword"
-          type="password"
-          autoComplete="new-password"
-        />
-        {error && (
-          <p className="change-password-error" role="alert">
-            {error}
-          </p>
-        )}
-        <Button disabled={submitting}>Save password</Button>
-      </form>
-    </div>
+    <CardForm
+      id="password-title"
+      title="Choose your password"
+      intro="Enter the password you just logged in with (the one-time password from your email), then choose a password of your own."
+      error={error}
+      submitLabel="Save password"
+      submitting={submitting}
+      onSubmit={handleSubmit}
+    >
+      <CardField
+        label="Current password"
+        name="currentPassword"
+        type="password"
+        autoComplete="current-password"
+      />
+      <CardField
+        label="New password"
+        name="newPassword"
+        type="password"
+        autoComplete="new-password"
+      />
+    </CardForm>
   )
 }

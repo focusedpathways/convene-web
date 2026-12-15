@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import ActionLink from '../components/ActionLink/ActionLink.jsx'
-import { profile } from '../data/profile.js'
+import { useProfile } from '../profile/ProfileContext.js'
 import { contactFile } from '../utils/contactFile.js'
 import { imageDataUrl } from '../utils/imageDataUrl.js'
 import './HomeActions.css'
 
-export default function HomeActions({ person = profile }) {
+export default function HomeActions({ person: given }) {
+  const { profile } = useProfile()
+  const person = given ?? profile
   const [photo, setPhoto] = useState()
 
   // Load the photo ahead of time so it is ready when Save to contacts is selected.
@@ -24,7 +26,7 @@ export default function HomeActions({ person = profile }) {
     links: [
       // The address this card is being viewed at.
       { label: 'Business card', url: window.location.href },
-      { label: 'Professional Profile', url: person.profileUrl },
+      ...(person.profileUrl ? [{ label: 'Professional Profile', url: person.profileUrl }] : []),
     ],
   })
   const contactUrl = `data:text/vcard;charset=utf-8,${encodeURIComponent(file)}`

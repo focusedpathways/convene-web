@@ -13,7 +13,10 @@ export default function HelpCreateAccount() {
           </Link>
           .
         </li>
-        <li>Enter a username, your email address and a password, then confirm the password.</li>
+        <li>
+          Enter your first name, last name and email address, then a password, and confirm the
+          password. Your email address is your username.
+        </li>
         <li>Select Sign up. You are taken to the home page.</li>
       </ol>
       <p>Your password must:</p>
@@ -21,7 +24,7 @@ export default function HelpCreateAccount() {
         <li>be at least 8 characters long</li>
         <li>not be a common password</li>
         <li>not be only numbers</li>
-        <li>not be too similar to your username or email</li>
+        <li>not be too similar to your name or email</li>
       </ul>
     </section>
   )

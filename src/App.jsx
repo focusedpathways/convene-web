@@ -10,6 +10,10 @@ import Meet from './pages/Meet/Meet.jsx'
 import Login from './pages/Login/Login.jsx'
 import ResetPassword from './pages/ResetPassword/ResetPassword.jsx'
 import Schedule from './pages/Schedule/Schedule.jsx'
+import Settings from './pages/Settings/Settings.jsx'
+import SettingsBrand from './pages/SettingsBrand/SettingsBrand.jsx'
+import SettingsContact from './pages/SettingsContact/SettingsContact.jsx'
+import SettingsRules from './pages/SettingsRules/SettingsRules.jsx'
 import Signup from './pages/Signup/Signup.jsx'
 
 export default function App() {
@@ -18,13 +22,17 @@ export default function App() {
       <Route index element={<Home />} />
       <Route path="schedule" element={<Schedule />} />
       <Route path="meet/:room" element={<Meet />} />
+      <Route path="login" element={<Login />} />
+      <Route path="signup" element={<Signup />} />
+      <Route path="password" element={<ChangePassword />} />
+      <Route path="appointments" element={<Appointments />} />
+      <Route path="settings" element={<Settings />} />
+      <Route path="settings/brand" element={<SettingsBrand />} />
+      <Route path="settings/rules" element={<SettingsRules />} />
+      <Route path="settings/contact" element={<SettingsContact />} />
       <Route element={<Layout />}>
-        <Route path="login" element={<Login />} />
-        <Route path="signup" element={<Signup />} />
-        <Route path="appointments" element={<Appointments />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
-        <Route path="password" element={<ChangePassword />} />
         <Route path="help" element={<Help />} />
         <Route path="*" element={<NotFound />} />
       </Route>

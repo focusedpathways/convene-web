@@ -196,7 +196,7 @@ test('confirming a free session sends the booking with the bot check proof', asy
   const calendar = screen.getByRole('link', { name: 'Add to calendar' })
   expect(calendar).toHaveAttribute('download', 'Discovery-call.ics')
   const ics = decodeURIComponent(calendar.getAttribute('href').split(',')[1])
-  expect(ics).toContain('SUMMARY:Discovery call with Ryan McCollum')
+  expect(ics).toContain('SUMMARY:Discovery call with Your Name')
   expect(ics).toContain('DTSTART:20261216T140000Z')
   expect(ics).toContain('DTEND:20261216T143000Z')
   expect(screen.getByText('First booking? Check your email.')).toBeInTheDocument()

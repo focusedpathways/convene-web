@@ -1,49 +1,41 @@
 @reference "../index.css";
 
+/* Takes the rest of the card, so the buttons sit at the bottom. */
 .appointments {
-  @apply mx-auto max-w-xl;
+  @apply flex flex-col;
+  flex: 1 0 auto;
 }
 
-.appointments-title {
-  @apply mb-6 text-3xl font-bold;
+.appointments-body {
+  @apply flex flex-col;
+  margin: 0 7cqw;
+  gap: 3cqw;
 }
 
-.appointments-group {
-  @apply mb-8;
+.appointments-zone {
+  @apply text-slate-brand text-center;
+  margin-top: -2cqw;
+  font-size: clamp(0.7rem, 3cqw, 0.95rem);
 }
 
-.appointments-heading {
-  @apply mb-3 text-sm font-semibold tracking-wide uppercase;
+.appointments-note {
+  @apply text-slate-brand text-center;
+  margin-top: 4cqw;
+  font-size: clamp(0.8rem, 3.6cqw, 1.1rem);
 }
 
 .appointments-items {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col;
+  gap: 1.8cqw;
 }
 
-.appointment {
-  @apply flex flex-col rounded-lg border border-gray-300 px-4 py-3;
+.appointments-actions {
+  @apply mt-auto grid grid-cols-2 items-center;
+  gap: 2.5cqw;
+  padding: 5cqw 4.7cqw 4cqw;
 }
 
-.appointment-service {
-  @apply font-semibold;
-}
-
-.appointment-status {
-  @apply text-sm text-gray-600;
-}
-
-.appointments-link {
-  @apply underline;
-}
-
-.appointment-video {
-  @apply mt-1 w-fit font-semibold underline;
-}
-
-.appointment-client {
-  @apply mt-1 text-sm text-gray-700;
-}
-
-.appointment-note {
-  @apply mt-1 text-sm text-gray-600 italic;
+.appointments-queue {
+  @apply text-slate-brand text-center;
+  font-size: clamp(0.72rem, 3.2cqw, 1rem);
 }

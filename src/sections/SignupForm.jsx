@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { signup } from '../api/auth.js'
 import { useAuth } from '../auth/AuthContext.js'
-import Button from '../components/Button/Button.jsx'
-import FormField from '../components/FormField/FormField.jsx'
-import './SignupForm.css'
+import CardField from '../components/CardField/CardField.jsx'
+import CardForm from '../components/CardForm/CardForm.jsx'
 
 export default function SignupForm() {
   const { signIn } = useAuth()
@@ -22,7 +21,8 @@ export default function SignupForm() {
     setError('')
     setSubmitting(true)
     try {
-      signIn(await signup(details))
+      const { token, isOwner } = await signup(details)
+      signIn(token, isOwner)
       navigate('/')
     } catch (failure) {
       setError(failure.message)
@@ -31,31 +31,31 @@ export default function SignupForm() {
   }
 
   return (
-    <div className="signup">
-      <h1 className="signup-title">Sign up</h1>
-      <form className="signup-form" onSubmit={handleSubmit}>
-        <FormField label="Username" name="username" autoComplete="username" />
-        <FormField label="Email" name="email" type="email" autoComplete="email" />
-        <FormField label="Password" name="password" type="password" autoComplete="new-password" />
-        <FormField
-          label="Confirm password"
-          name="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-        />
-        {error && (
-          <p className="signup-error" role="alert">
-            {error}
-          </p>
-        )}
-        <Button disabled={submitting}>Sign up</Button>
-      </form>
-      <p className="signup-switch">
-        Already have an account?{' '}
-        <Link className="signup-link" to="/login">
-          Log in
-        </Link>
-      </p>
-    </div>
+    <CardForm
+      id="signup-title"
+      title="Sign up"
+      error={error}
+      submitLabel="Sign up"
+      submitting={submitting}
+      onSubmit={handleSubmit}
+      links={
+        <span>
+          Already have an account? <Link to="/login">Log in</Link>
+        </span>
+      }
+    >
+      <div className="card-form-row">
+        <CardField label="First name" name="first_name" autoComplete="given-name" />
+        <CardField label="Last name" name="last_name" autoComplete="family-name" />
+      </div>
+      <CardField label="Email" name="email" type="email" autoComplete="email" />
+      <CardField label="Password" name="password" type="password" autoComplete="new-password" />
+      <CardField
+        label="Confirm password"
+        name="confirmPassword"
+        type="password"
+        autoComplete="new-password"
+      />
+    </CardForm>
   )
 }

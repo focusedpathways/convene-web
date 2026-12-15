@@ -17,7 +17,7 @@ export default function HelpCommonQuestions() {
       <h3 className="help-question">I did not get my email</h3>
       <p>
         Check your spam or junk folder, and that you typed your email address correctly. The
-        confirmation comes from contact@focusedpathways.com.
+        confirmation comes from the business&rsquo;s own email address.
       </p>
       <h3 className="help-question">Can I get a refund?</h3>
       <p>
@@ -26,8 +26,9 @@ export default function HelpCommonQuestions() {
       </p>
       <h3 className="help-question">Where is my video meeting link?</h3>
       <p>
-        It is in your booking email and in the calendar file, and under Appointments once you log
-        in. The link opens a page that lets you in 15 minutes before the start.
+        It is in your booking email and in the calendar file, and when you open the visit under
+        Appointments once you log in. The link opens a page that lets you in 15 minutes before the
+        start.
       </p>
     </section>
   )

@@ -1,0 +1,122 @@
+@reference "../index.css";
+
+/* Takes the rest of the card, so the buttons sit at the bottom. */
+.settings {
+  @apply flex flex-col;
+  flex: 1 0 auto;
+}
+
+.settings-body {
+  @apply flex flex-col;
+  margin: 0 7cqw;
+  gap: 3cqw;
+}
+
+.settings-fields {
+  @apply flex flex-col;
+  gap: 2.5cqw;
+}
+
+.settings-note {
+  @apply text-slate-brand text-center;
+  font-size: clamp(0.75rem, 3.3cqw, 1.05rem);
+}
+
+.settings-error {
+  @apply text-center font-semibold;
+  color: #9b1c1c;
+  font-size: clamp(0.75rem, 3.3cqw, 1.05rem);
+}
+
+.settings-links {
+  @apply text-slate-brand text-center;
+  font-size: clamp(0.75rem, 3.3cqw, 1rem);
+}
+
+.settings-links a {
+  @apply text-navy font-semibold underline;
+}
+
+.settings-actions {
+  @apply mt-auto grid grid-cols-2 items-center;
+  gap: 2.5cqw;
+  padding: 5cqw 4.7cqw 4cqw;
+}
+
+/* The settings menu: one row per area, like the appointment rows. */
+.settings-menu {
+  @apply flex list-none flex-col;
+  margin: 0 7cqw;
+  padding: 0;
+  gap: 2cqw;
+}
+
+.settings-menu-link {
+  @apply bg-mist/30 hover:bg-mist/50 focus-visible:outline-navy flex items-center rounded-xl outline-offset-2;
+  gap: 3cqw;
+  padding: 3cqw 4cqw;
+}
+
+.settings-menu-text {
+  @apply flex flex-1 flex-col;
+}
+
+.settings-menu-title {
+  @apply text-navy font-semibold;
+  font-size: clamp(0.95rem, 4.4cqw, 1.3rem);
+}
+
+.settings-menu-hint {
+  @apply text-slate-brand;
+  font-size: clamp(0.75rem, 3.2cqw, 1rem);
+}
+
+.settings-menu-chevron {
+  @apply text-navy;
+  font-size: clamp(1.2rem, 6cqw, 1.8rem);
+  line-height: 1;
+}
+
+/* Contact details: pairs share a line so the form stays short. */
+.settings-pair {
+  @apply grid grid-cols-2;
+  gap: 2.5cqw;
+}
+
+.settings-photo {
+  @apply flex items-center;
+  gap: 4cqw;
+}
+
+.settings-photo img {
+  @apply rounded-full object-cover;
+  width: 16cqw;
+  height: 16cqw;
+}
+
+.settings-photo-buttons {
+  @apply flex flex-col items-start;
+  gap: 1cqw;
+}
+
+.settings-photo-buttons button,
+.settings-photo-buttons label {
+  @apply text-navy cursor-pointer font-semibold underline;
+  font-size: clamp(0.8rem, 3.6cqw, 1.05rem);
+}
+
+.settings-photo-buttons input {
+  @apply sr-only;
+}
+
+.settings-photo-empty {
+  @apply bg-mist/40 text-slate-brand flex items-center justify-center rounded-lg;
+  width: 16cqw;
+  height: 16cqw;
+  font-size: clamp(0.7rem, 3cqw, 0.9rem);
+}
+
+img.settings-picture {
+  @apply bg-navy rounded-lg object-contain;
+  padding: 1cqw;
+}

@@ -27,3 +27,27 @@
     top: 35.5cqw;
   }
 }
+
+/* The owner's settings button, tucked against the lower right edge of the photo: a small ivory
+   disc with a navy gear and a soft shadow, so it is quiet but clear on both photo and page. */
+.hero-settings {
+  @apply bg-ivory text-navy focus-visible:outline-navy absolute flex items-center justify-center rounded-full;
+  right: 0.5cqw;
+  bottom: 1.2cqw;
+  width: clamp(2rem, 7cqw, 2.6rem);
+  height: clamp(2rem, 7cqw, 2.6rem);
+  font-size: clamp(1.05rem, 4cqw, 1.45rem);
+  box-shadow: 0 0.4cqw 1.2cqw rgb(0 0 0 / 0.3);
+}
+
+.hero-settings-dot {
+  @apply bg-orange absolute rounded-full;
+  top: 0;
+  right: 0;
+  width: 2.4cqw;
+  height: 2.4cqw;
+}
+
+.hero-settings:hover {
+  @apply bg-white;
+}

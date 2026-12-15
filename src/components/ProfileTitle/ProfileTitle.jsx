@@ -1,6 +1,7 @@
-import { profile } from '../../data/profile.js'
+import { useProfile } from '../../profile/ProfileContext.js'
 import './ProfileTitle.css'
 
-export default function ProfileTitle({ title = profile.title }) {
-  return <p className="profile-title">{title}</p>
+export default function ProfileTitle({ title }) {
+  const { profile } = useProfile()
+  return <p className="profile-title">{title ?? profile.title}</p>
 }

@@ -25,3 +25,23 @@ export function zoneLabel(timeZone, date = new Date()) {
   }).formatToParts(date)
   return parts.find((part) => part.type === 'timeZoneName')?.value ?? ''
 }
+
+// The pieces of a day for a date block, on a given time zone's clock: { month: 'DEC', day: '16',
+// weekday: 'WED' }.
+export function dateBlock(iso, timeZone) {
+  const part = (options) =>
+    new Date(iso).toLocaleDateString('en-US', { timeZone, ...options }).toUpperCase()
+  return {
+    month: part({ month: 'short' }),
+    day: part({ day: 'numeric' }),
+    weekday: part({ weekday: 'short' }),
+  }
+}
+
+// "5:00 – 5:30 pm" for a start and end, on a given time zone's clock.
+export function timeRange(start, end, timeZone) {
+  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone })
+    .formatRange(new Date(start), new Date(end))
+    .replace(/[\u202f\u00a0]/g, ' ')
+    .replace(/\b(AM|PM)\b/g, (meridiem) => meridiem.toLowerCase())
+}

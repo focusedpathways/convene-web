@@ -5,6 +5,14 @@
   height: 39.5cqw;
 }
 
+.hero-background.plain {
+  @apply bg-navy;
+}
+
+.hero-background.plain .hero-background-shade {
+  background: none;
+}
+
 .hero-background-image {
   @apply w-full object-cover;
   /* Stop short of the bottom so no sliver shows under the curve. */
