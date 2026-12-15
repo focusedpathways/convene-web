@@ -16,6 +16,7 @@ const SET_UP = {
 // Related areas sit together: how clients book, then how the card looks, then the account.
 const AREAS = [
   { to: '/settings/availability', title: 'Availability', hint: 'Days, hours and how far ahead' },
+  { to: '/settings/services', title: 'Services', hint: 'What clients can book' },
   { to: '/settings/policies', title: 'Policies', hint: 'Cancelling and no-shows' },
   { to: '/settings/contact', title: 'Contact details', hint: 'Name, photo, phones and email' },
   { to: '/settings/brand', title: 'Branding', hint: 'Business name, logo and photo' },

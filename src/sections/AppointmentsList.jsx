@@ -101,7 +101,9 @@ export default function AppointmentsList() {
 
   const { status, timeZone, isOwner, now } = state
   const all = state.appointments ?? []
-  const upcoming = all.filter((a) => new Date(a.ends_at) > now)
+  // A cancelled appointment leaves the queue at once (the database keeps it) and the next takes
+  // its place.
+  const upcoming = all.filter((a) => a.status !== 'cancelled' && new Date(a.ends_at) > now)
   // A paid booking that lost its time needs the owner whenever its original time was, so for
   // the owner those stay in the list, first, until dealt with.
   const waiting = isOwner ? all.filter((a) => a.status === 'reschedule' || a.can_close) : []

@@ -426,7 +426,7 @@ test('opening an appointment says where it stands', async () => {
   expect(screen.getByRole('status')).toHaveTextContent('Starts in 2 days')
 })
 
-test('a client cancels after confirming, and it is greyed in the list', async () => {
+test('a client cancels after confirming, and it leaves the queue for the next one', async () => {
   const day = 24 * 60 * 60 * 1000
   const fetch = routeFetch({
     '/api/auth/login/': { token: 'abc', must_change_password: false },
@@ -439,6 +439,17 @@ test('a client cancels after confirming, and it is greyed in the list', async ()
           price_cents: 15000,
           starts_at: new Date(Date.now() + 3 * day).toISOString(),
           ends_at: new Date(Date.now() + 3 * day + 3600000).toISOString(),
+          status: 'booked',
+          video_url: null,
+          can_change: true,
+          can_close: false,
+        },
+        {
+          id: 8,
+          service: 'Chat',
+          price_cents: 0,
+          starts_at: new Date(Date.now() + 4 * day).toISOString(),
+          ends_at: new Date(Date.now() + 4 * day + 1800000).toISOString(),
           status: 'booked',
           video_url: null,
           can_change: true,
@@ -457,7 +468,9 @@ test('a client cancels after confirming, and it is greyed in the list', async ()
   fireEvent.click(screen.getByRole('button', { name: 'Cancel appointment' }))
   expect(screen.getByText(/Payments are not refunded/)).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }))
-  expect(await screen.findByText('Cancelled')).toBeInTheDocument()
+  expect(await screen.findByText('Chat')).toBeInTheDocument()
+  expect(screen.queryByText('Coaching')).not.toBeInTheDocument()
+  expect(screen.queryByText('Cancelled')).not.toBeInTheDocument()
   expect(fetch.mock.calls.some(([url]) => url === '/api/appointments/7/cancel/')).toBe(true)
 })
 

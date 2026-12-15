@@ -54,7 +54,8 @@
 .settings-menu-link {
   @apply bg-mist/30 hover:bg-mist/50 focus-visible:outline-navy flex items-center rounded-xl outline-offset-2;
   gap: 3cqw;
-  padding: 1.2cqw 4cqw;
+  padding: 0.8cqw 4cqw;
+  line-height: 1.2;
 }
 
 .settings-menu-text {
@@ -91,6 +92,19 @@
 
 .settings-minutes-warning {
   @apply text-navy font-semibold;
+}
+
+/* A tick box with its words beside it. */
+.settings-check {
+  @apply text-navy flex items-center font-semibold;
+  gap: 2cqw;
+  font-size: clamp(0.8rem, 3.6cqw, 1.05rem);
+}
+
+.settings-check input {
+  width: 4.5cqw;
+  height: 4.5cqw;
+  accent-color: var(--color-navy);
 }
 
 /* Contact details: pairs share a line so the form stays short. */

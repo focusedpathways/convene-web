@@ -15,6 +15,8 @@ import SettingsBrand from './pages/SettingsBrand/SettingsBrand.jsx'
 import SettingsContact from './pages/SettingsContact/SettingsContact.jsx'
 import SettingsAvailability from './pages/SettingsAvailability/SettingsAvailability.jsx'
 import SettingsPolicies from './pages/SettingsPolicies/SettingsPolicies.jsx'
+import SettingsService from './pages/SettingsService/SettingsService.jsx'
+import SettingsServices from './pages/SettingsServices/SettingsServices.jsx'
 import Signup from './pages/Signup/Signup.jsx'
 
 export default function App() {
@@ -30,6 +32,8 @@ export default function App() {
       <Route path="settings" element={<Settings />} />
       <Route path="settings/brand" element={<SettingsBrand />} />
       <Route path="settings/availability" element={<SettingsAvailability />} />
+      <Route path="settings/services" element={<SettingsServices />} />
+      <Route path="settings/services/:id" element={<SettingsService />} />
       <Route path="settings/policies" element={<SettingsPolicies />} />
       <Route path="settings/contact" element={<SettingsContact />} />
       <Route path="forgot-password" element={<ForgotPassword />} />

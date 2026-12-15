@@ -6,6 +6,10 @@ const areas = [
     'The days and hours clients can book (one stretch per day, and untick a day to close it), and how many days ahead they may book.',
   ],
   [
+    'Services',
+    'What clients can pick when they book: a name, a short description, a length (15 to 120 minutes) and a price, or leave the price empty for a free visit. Untick Clients can book this to hide a service; it is never deleted, so past visits keep their record. One service must stay on.',
+  ],
+  [
     'Policies',
     'How late clients may cancel or reschedule, and how long after the start before a client who has not joined the video meeting is marked a no-show.',
   ],
